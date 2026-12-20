@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AzTripGo — выбор водителя</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0A7A71}a:hover{color:#0E1E3D}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6F9; font-family: Onest, system-ui, sans-serif; color: #0E1E3D; position: relative; overflow: hidden; display: flex; flex-direction: column">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #DAE1EA; padding: 10px 12px; display: flex; align-items: center; gap: 8px">
+    <a href="Main.dc.html" aria-label="Назад" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0E1E3D; flex: none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="flex: 1; min-width: 0">
+      <h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.02em">Аэропорт GYD → Шеки</h1>
+      <p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Сб, 26 дек · 10:00 · 2 пасс.</p>
+    </div>
+    <a href="Main.dc.html" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #DAE1EA; display: flex; align-items: center; font-size: 13px; font-weight: 600; text-decoration: none; color: #0A7A71">Изменить</a>
+  </header>
+
+  <div style="padding: 12px 16px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="height: 132px; border-radius: 16px; background: #E3ECEE; position: relative; overflow: hidden; border: 1px solid #D3DFE2">
+      <svg viewBox="0 0 358 132" width="358" height="132" role="img" aria-label="Карта маршрута от аэропорта Баку до Шеки" style="position: absolute; inset: 0">
+        <path d="M0 96q60-10 110 4t120-18 128 6" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+        <path d="M40 0q20 50 0 132M250 0q-30 60 10 132" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+        <path d="M300 104q20-8 58-4v32h-58z" fill="#BFE3EA"/>
+        <path d="M318 108C250 112 210 70 160 74S70 50 46 34" fill="none" stroke="#0A7A71" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="318" cy="108" r="7" fill="#22C3B5" stroke="#FFFFFF" stroke-width="3"/>
+        <circle cx="46" cy="34" r="7" fill="#0E1E3D" stroke="#FFFFFF" stroke-width="3"/>
+      </svg>
+      <span style="position: absolute; left: 10px; bottom: 10px; background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 12px -6px rgba(14,30,61,.4)">324 км · ~5 ч 15 мин</span>
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #0A7A71; font-weight: 600">Остановки и ожидание включены в цену</p>
+
+    <div style="display: flex; gap: 6px; overflow: hidden">
+      <button type="button" aria-pressed="true" style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: #0E1E3D; color: #FFFFFF; font-size: 13px; font-weight: 600">Все</button>
+      <button type="button" aria-pressed="false" style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #DAE1EA; background: #FFFFFF; color: #0E1E3D; font-size: 13px; font-weight: 600">Седан</button>
+      <button type="button" aria-pressed="false" style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #DAE1EA; background: #FFFFFF; color: #0E1E3D; font-size: 13px; font-weight: 600">Минивэн</button>
+      <button type="button" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #DAE1EA; background: #FFFFFF; color: #0E1E3D; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Дешевле</button>
+    </div>
+  </div>
+
+  <div style="padding: 12px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <article style="background: #FFFFFF; border: 1px solid #DAE1EA; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; gap: 12px; align-items: center">
+        <div data-picture-slot style="width: 52px; height: 52px; border-radius: 50%; background: #DCE7EA; flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #5A6478">Фото</div>
+        <div style="flex: 1; min-width: 0">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Эльчин</h2>
+          <p style="margin: 2px 0 0; font-size: 13px; color: #5A6478"><span style="color: #B7791F">★</span> 4.97 · 312 поездок</p>
+        </div>
+        <div style="display: flex; gap: 4px"><span style="font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; background: #E7EEF4; color: #2E3F66">AZ</span><span style="font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; background: #E7EEF4; color: #2E3F66">RU</span><span style="font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; background: #E7EEF4; color: #2E3F66">EN</span></div>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <div data-picture-slot style="width: 76px; height: 50px; border-radius: 10px; background: #DCE7EA; flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #5A6478">Авто</div>
+        <div style="font-size: 13px; line-height: 1.4"><div style="font-weight: 600; font-size: 14px">Toyota Prius · 2021</div><div style="color: #5A6478">Седан · 4 места · A/C · Wi-Fi</div></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #E6ECF1; padding-top: 12px">
+        <div style="flex: 1"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px">180 ₼</div><div style="font-size: 12px; color: #5A6478">наличными водителю</div></div>
+        <a href="Driver.dc.html" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DAE1EA; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; color: #0E1E3D">Подробнее</a>
+        <a href="Checkout.dc.html" style="height: 44px; padding: 0 16px; border-radius: 12px; background: #22C3B5; display: flex; align-items: center; font-size: 14px; font-weight: 700; text-decoration: none; color: #0E1E3D">Выбрать</a>
+      </div>
+    </article>
+
+    <article style="background: #FFFFFF; border: 1px solid #DAE1EA; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; gap: 12px; align-items: center">
+        <div data-picture-slot style="width: 52px; height: 52px; border-radius: 50%; background: #DCE7EA; flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #5A6478">Фото</div>
+        <div style="flex: 1; min-width: 0">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Самир</h2>
+          <p style="margin: 2px 0 0; font-size: 13px; color: #5A6478"><span style="color: #B7791F">★</span> 4.98 · 251 поездка</p>
+        </div>
+        <div style="display: flex; gap: 4px"><span style="font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; background: #E7EEF4; color: #2E3F66">AZ</span><span style="font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; background: #E7EEF4; color: #2E3F66">RU</span><span style="font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; background: #E7EEF4; color: #2E3F66">EN</span></div>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <div data-picture-slot style="width: 76px; height: 50px; border-radius: 10px; background: #DCE7EA; flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #5A6478">Авто</div>
+        <div style="font-size: 13px; line-height: 1.4"><div style="font-weight: 600; font-size: 14px">Mercedes-Benz Vito · 2021</div><div style="color: #5A6478">Минивэн · 7 мест · A/C · Wi-Fi</div></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #E6ECF1; padding-top: 12px">
+        <div style="flex: 1"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px">290 ₼</div><div style="font-size: 12px; color: #5A6478">наличными водителю</div></div>
+        <a href="Driver.dc.html" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DAE1EA; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; color: #0E1E3D">Подробнее</a>
+        <a href="Checkout.dc.html" style="height: 44px; padding: 0 16px; border-radius: 12px; background: #22C3B5; display: flex; align-items: center; font-size: 14px; font-weight: 700; text-decoration: none; color: #0E1E3D">Выбрать</a>
+      </div>
+    </article>
+    <p style="margin: 0; text-align: center; font-size: 13px; color: #5A6478">Ещё 5 водителей ниже</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

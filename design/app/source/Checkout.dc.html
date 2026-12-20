@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AzTripGo — оформление</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0A7A71}a:hover{color:#0E1E3D}
+input,select,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6F9; font-family: Onest, system-ui, sans-serif; color: #0E1E3D; position: relative; overflow: hidden; display: flex; flex-direction: column">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #DAE1EA; padding: 10px 12px; display: flex; align-items: center; gap: 8px">
+    <a href="Driver.dc.html" aria-label="Назад" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0E1E3D"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 18px">Оформление</h1>
+  </header>
+
+  <div style="padding: 12px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <section style="background: #FFFFFF; border: 1px solid #DAE1EA; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+        <li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #22C3B5; flex: none"></span><span style="flex: 1; font-size: 14px; font-weight: 600">Аэропорт Баку (GYD)</span><span style="font-size: 13px; color: #5A6478">Сб 26 дек, 10:00</span></li>
+        <li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #8C97AB; box-sizing: border-box; flex: none"></span><span style="flex: 1; font-size: 14px">Шемаха</span><span style="font-size: 13px; color: #5A6478">остановка</span></li>
+        <li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #0E1E3D; flex: none"></span><span style="flex: 1; font-size: 14px; font-weight: 600">Шеки</span><span style="font-size: 13px; color: #5A6478">2 пасс.</span></li>
+      </ol>
+      <div style="display: flex; align-items: center; gap: 10px; border-top: 1px solid #E6ECF1; padding-top: 10px">
+        <div data-picture-slot style="width: 36px; height: 36px; border-radius: 50%; background: #DCE7EA; flex: none; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #5A6478">Фото</div>
+        <div style="flex: 1; font-size: 13px; line-height: 1.35"><b style="font-size: 14px">Фарид</b><br><span style="color: #5A6478">Toyota Camry · седан</span></div>
+        <div style="text-align: right"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px">195 ₼</div><div style="font-size: 11px; color: #5A6478">наличными после поездки</div></div>
+      </div>
+    </section>
+
+    <form style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <label for="name" style="font-size: 12px; font-weight: 600; color: #5A6478">Имя и фамилия</label>
+        <input id="name" value="Анна Смирнова" style="height: 48px; border: 1px solid #DAE1EA; border-radius: 12px; padding: 0 12px; font-size: 16px; color: #0E1E3D; background: #FFFFFF">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <label for="phone" style="font-size: 12px; font-weight: 600; color: #5A6478">Телефон</label>
+        <div style="display: flex; gap: 6px">
+          <select aria-label="Код страны" style="height: 48px; border: 1px solid #DAE1EA; border-radius: 12px; padding: 0 8px; font-size: 16px; color: #0E1E3D; background: #FFFFFF"><option>+7</option><option>+994</option></select>
+          <input id="phone" value="916 555 12 34" style="flex: 1; min-width: 0; height: 48px; border: 1px solid #DAE1EA; border-radius: 12px; padding: 0 12px; font-size: 16px; color: #0E1E3D; background: #FFFFFF">
+        </div>
+        <div style="display: flex; gap: 16px; margin-top: 4px">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 14px"><input type="checkbox" checked style="width: 20px; height: 20px; margin: 0; accent-color: #0A7A71">WhatsApp</label>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 14px"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; accent-color: #0A7A71">Telegram</label>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <label for="pickup" style="font-size: 12px; font-weight: 600; color: #5A6478">Номер рейса или адрес подачи</label>
+        <input id="pickup" value="J2 8012, прилёт 09:30" style="height: 48px; border: 1px solid #DAE1EA; border-radius: 12px; padding: 0 12px; font-size: 16px; color: #0E1E3D; background: #FFFFFF">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <label for="note" style="font-size: 12px; font-weight: 600; color: #5A6478">Комментарий водителю</label>
+        <textarea id="note" rows="2" style="border: 1px solid #DAE1EA; border-radius: 12px; padding: 10px 12px; font-size: 16px; color: #0E1E3D; background: #FFFFFF; resize: none">Нужно детское кресло, 3 чемодана</textarea>
+      </div>
+    </form>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-top: 1px solid #DAE1EA; padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 10px">
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #3A4659"><input type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #0A7A71">Согласен с <a href="#" style="margin-left: -4px">условиями поездки</a></label>
+    <a href="Done.dc.html" style="height: 52px; border-radius: 14px; background: #22C3B5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none; color: #0E1E3D">Подтвердить бронирование</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

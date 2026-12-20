@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AzTripGo Driver — профиль и машина</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0A7A71}a:hover{color:#0E1E3D}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6F9; font-family: Onest, system-ui, sans-serif; color: #0E1E3D; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 24px 16px 0; gap: 14px">
+
+  <div style="display: flex; gap: 14px; align-items: center">
+    <div data-picture-slot style="width: 72px; height: 72px; border-radius: 50%; background: #DCE7EA; flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #5A6478">Фото</div>
+    <div style="flex: 1">
+      <h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">Эльчин Мамедов</h1>
+      <p style="margin: 2px 0 6px; font-size: 13px; color: #5A6478"><span style="color: #B7791F">★</span> 4.97 · 312 поездок</p>
+      <span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #D7F2E4; color: #17603D">Профиль проверен</span>
+    </div>
+  </div>
+
+  <section style="background: #FFFFFF; border: 1px solid #DAE1EA; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 700">Toyota Prius · 2021 · 10-AB-123</h2><a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none">Изменить</a></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <div data-picture-slot style="height: 84px; border-radius: 12px; background: #DCE7EA; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5A6478">Спереди</div>
+      <div data-picture-slot style="height: 84px; border-radius: 12px; background: #DCE7EA; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5A6478">Сбоку</div>
+      <div data-picture-slot style="height: 84px; border-radius: 12px; background: #DCE7EA; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5A6478">Салон</div>
+      <div data-picture-slot style="height: 84px; border-radius: 12px; background: #DCE7EA; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5A6478">Багажник</div>
+    </div>
+    <p style="margin: 0; font-size: 12px; color: #5A6478">Новые фото появятся у клиентов после проверки менеджером</p>
+  </section>
+
+  <section style="background: #E7EEF4; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center">
+    <div><div style="font-size: 12px; color: #2E3F66">Ваш тариф</div><div style="font-weight: 700; font-size: 16px">0,55 ₼/км · минимум 30 ₼</div></div>
+    <span style="font-size: 12px; color: #2E3F66; text-align: right">меняет<br>менеджер</span>
+  </section>
+
+  <nav aria-label="Настройки" style="background: #FFFFFF; border: 1px solid #DAE1EA; border-radius: 18px; display: flex; flex-direction: column">
+    <a href="#" style="height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #0E1E3D; font-size: 15px; border-bottom: 1px solid #E6ECF1">Языки общения<span style="font-size: 13px; color: #5A6478">AZ · RU · EN</span></a>
+    <a href="#" style="height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #0E1E3D; font-size: 15px; border-bottom: 1px solid #E6ECF1">Сменить PIN-код<span aria-hidden="true" style="color: #8592A3">›</span></a>
+    <a href="#" style="height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #0E1E3D; font-size: 15px; border-bottom: 1px solid #E6ECF1">Уведомления о заказах<span style="font-size: 13px; color: #5A6478">Вкл</span></a>
+    <a href="Login.dc.html" style="height: 48px; padding: 0 14px; display: flex; align-items: center; text-decoration: none; color: #A32D2D; font-size: 15px; font-weight: 600">Выйти</a>
+  </nav>
+
+  <nav aria-label="Разделы" style="position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: #FFFFFF; border-top: 1px solid #DAE1EA; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 6px 14px; box-sizing: border-box">
+    <a href="Orders.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: #5A6478; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg>Заказы</a>
+    <a href="Calendar.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: #5A6478; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Календарь</a>
+    <a href="Profile.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: #0A7A71; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Профиль</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

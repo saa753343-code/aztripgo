@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AzTripGo — заявка принята</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0A7A71}a:hover{color:#0E1E3D}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6F9; font-family: Onest, system-ui, sans-serif; color: #0E1E3D; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 72px 20px 24px; gap: 20px">
+
+  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+    <div style="width: 84px; height: 84px; border-radius: 50%; background: #D3F3EF; display: flex; align-items: center; justify-content: center; color: #0A7A71"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 style="margin: 4px 0 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Заявка принята</h1>
+    <p style="margin: 0; font-size: 15px; color: #5A6478">Номер заявки <b style="color: #0E1E3D">ATG-482913</b></p>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A4659; max-width: 310px">Менеджер напишет вам в WhatsApp в течение 15–30 минут и подтвердит водителя.</p>
+  </div>
+
+  <section style="background: #FFFFFF; border: 1px solid #DAE1EA; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+    <div style="display: flex; justify-content: space-between"><span style="color: #5A6478">Маршрут</span><b>GYD → Шемаха → Шеки</b></div>
+    <div style="display: flex; justify-content: space-between"><span style="color: #5A6478">Дата</span><b>Сб, 26 дек · 10:00</b></div>
+    <div style="display: flex; justify-content: space-between"><span style="color: #5A6478">Водитель</span><b>Фарид · Toyota Camry</b></div>
+    <div style="display: flex; justify-content: space-between; border-top: 1px solid #E6ECF1; padding-top: 8px"><span style="color: #5A6478">К оплате водителю</span><b style="font-size: 16px">195 ₼</b></div>
+  </section>
+
+  <section style="background: #E7EEF4; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #2E3F66">Отменить бесплатно можно до начала поездки. Водитель встретит вас в зоне прилёта с табличкой с вашим именем.</section>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <a href="Trips.dc.html" style="height: 52px; border-radius: 14px; background: #22C3B5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none; color: #0E1E3D">Мои поездки</a>
+    <a href="#" style="height: 52px; border-radius: 14px; border: 1px solid #DAE1EA; background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none; color: #0E1E3D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19z"/></svg>Написать в WhatsApp</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

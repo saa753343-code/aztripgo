@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AzTripGo Driver — заказы</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0A7A71}a:hover{color:#0E1E3D}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6F9; font-family: Onest, system-ui, sans-serif; color: #0E1E3D; position: relative; overflow: hidden; display: flex; flex-direction: column">
+
+  <div style="background: #0E1E3D; color: #FFFFFF; padding: 20px 16px 18px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div>
+        <p style="margin: 0; font-size: 13px; color: rgba(255,255,255,.75)">Суббота, 26 декабря</p>
+        <h1 style="margin: 2px 0 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Салам, Эльчин</h1>
+      </div>
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; background: rgba(34,195,181,.18); border-radius: 999px; padding: 6px 8px 6px 12px">На линии
+        <span role="switch" aria-checked="true" tabindex="0" style="width: 40px; height: 24px; border-radius: 999px; background: #22C3B5; position: relative; display: inline-block"><span style="position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span>
+      </label>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="background: rgba(255,255,255,.08); border-radius: 12px; padding: 10px"><div style="font-size: 12px; color: rgba(255,255,255,.75)">Сегодня</div><div style="font-weight: 700; font-size: 17px">1 поездка</div></div>
+      <div style="background: rgba(255,255,255,.08); border-radius: 12px; padding: 10px"><div style="font-size: 12px; color: rgba(255,255,255,.75)">За неделю</div><div style="font-weight: 700; font-size: 17px">640 ₼</div></div>
+      <div style="background: rgba(255,255,255,.08); border-radius: 12px; padding: 10px"><div style="font-size: 12px; color: rgba(255,255,255,.75)">Рейтинг</div><div style="font-weight: 700; font-size: 17px">★ 4.97</div></div>
+    </div>
+  </div>
+
+  <div style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <div role="tablist" style="display: flex; gap: 6px">
+      <button type="button" role="tab" aria-selected="true" style="height: 38px; padding: 0 11px; border-radius: 999px; border: 0; background: #0E1E3D; color: #FFFFFF; font-size: 13px; font-weight: 700">Новые · 2</button>
+      <button type="button" role="tab" aria-selected="false" style="height: 38px; padding: 0 11px; border-radius: 999px; border: 1px solid #DAE1EA; background: #FFFFFF; color: #0E1E3D; font-size: 13px; font-weight: 600">Предстоящие · 3</button>
+      <button type="button" role="tab" aria-selected="false" style="height: 38px; padding: 0 11px; border-radius: 999px; border: 1px solid #DAE1EA; background: #FFFFFF; color: #0E1E3D; font-size: 13px; font-weight: 600">Выполненные</button>
+    </div>
+
+    <article style="background: #FFFFFF; border: 1px solid #DAE1EA; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FCEFD4; color: #7A4B06">Ответьте за 14:32</span>
+        <span style="font-size: 12px; color: #5A6478">ATG-482913</span>
+      </div>
+      <a href="Order.dc.html" style="text-decoration: none; color: #0E1E3D">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">GYD → Шемаха → Шеки</h2>
+        <p style="margin: 3px 0 0; font-size: 13px; color: #5A6478">Сб, 26 дек · 10:00 · 2 пасс. · 324 км</p>
+      </a>
+      <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #E6ECF1; padding-top: 10px">
+        <div style="flex: 1"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px">195 ₼</div><div style="font-size: 12px; color: #5A6478">наличными от клиента</div></div>
+        <button type="button" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DAE1EA; background: #FFFFFF; color: #0E1E3D; font-size: 14px; font-weight: 600">Отказаться</button>
+        <a href="Order.dc.html" style="height: 44px; padding: 0 18px; border-radius: 12px; background: #22C3B5; display: flex; align-items: center; font-size: 14px; font-weight: 700; text-decoration: none; color: #0E1E3D">Принять</a>
+      </div>
+    </article>
+
+    <article style="background: #FFFFFF; border: 1px solid #DAE1EA; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FCEFD4; color: #7A4B06">Ответьте за 52:10</span>
+        <span style="font-size: 12px; color: #5A6478">ATG-483004</span>
+      </div>
+      <div>
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">Баку → Гобустан → Баку</h2>
+        <p style="margin: 3px 0 0; font-size: 13px; color: #5A6478">Вс, 27 дек · 09:30 · 3 пасс. · туда и обратно</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #E6ECF1; padding-top: 10px">
+        <div style="flex: 1"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px">85 ₼</div><div style="font-size: 12px; color: #5A6478">наличными от клиента</div></div>
+        <button type="button" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DAE1EA; background: #FFFFFF; color: #0E1E3D; font-size: 14px; font-weight: 600">Отказаться</button>
+        <button type="button" style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #22C3B5; color: #0E1E3D; font-size: 14px; font-weight: 700">Принять</button>
+      </div>
+    </article>
+  </div>
+
+  <nav aria-label="Разделы" style="position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: #FFFFFF; border-top: 1px solid #DAE1EA; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 6px 14px; box-sizing: border-box">
+    <a href="Orders.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: #0A7A71; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg>Заказы</a>
+    <a href="Calendar.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: #5A6478; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Календарь</a>
+    <a href="Profile.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: #5A6478; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Профиль</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

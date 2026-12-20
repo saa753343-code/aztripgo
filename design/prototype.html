@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1E3D">
+<title>AzTripGo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: deep Caspian-navy hero that flows into the page on a soft wave, turquoise for every action, a live route ribbon in the search card. */
+:root{
+  --bg:#F3F6F9;
+  --surface:#FFFFFF;
+  --surface-2:#E9EEF4;
+  --ink:#0E1E3D;
+  --muted:#5A6478;
+  --line:#DAE1EA;
+  --caspian:#0C8C82;
+  --hero:#0E1E3D;
+  --hero-ink:#F3F6FB;
+  --accent:#22C3B5;
+  --accent-hover:#1BAEA1;
+  --accent-ink:#0E1E3D;
+  --saffron:#0C8C82;
+  --star:#F2B33D;
+  --danger:#D64545;
+  --ok:#1F7A4D;
+  --font-display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius:14px;
+  --shadow:0 18px 40px -22px rgba(14,30,61,.45);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1426;--surface:#111F38;--surface-2:#172846;--ink:#E7EDF6;--muted:#9AA7BD;--line:#22355A;
+    --caspian:#3FD6C8;--hero:#081530;--hero-ink:#EEF3FA;--accent:#2ED3C4;--accent-hover:#4BE0D2;--accent-ink:#0A1426;--saffron:#3FD6C8;--star:#F2B33D;--danger:#FF7A7A;--ok:#4CC28A;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1426;--surface:#111F38;--surface-2:#172846;--ink:#E7EDF6;--muted:#9AA7BD;--line:#22355A;
+    --caspian:#3FD6C8;--hero:#081530;--hero-ink:#EEF3FA;--accent:#2ED3C4;--accent-hover:#4BE0D2;--accent-ink:#0A1426;--saffron:#3FD6C8;--star:#F2B33D;--danger:#FF7A7A;--ok:#4CC28A;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;letter-spacing:-.025em}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+/* demo banner */
+.demo{background:var(--surface-2);color:var(--muted);font-size:.82rem;text-align:center;padding:6px 16px;border-bottom:1px solid var(--line)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:var(--ink)}
+.logo svg{width:30px;height:30px;flex:none}
+.logo{letter-spacing:-.02em;font-weight:800}
+.logo .go{color:var(--caspian)}
+footer .logo .go{color:var(--accent)}
+.logo .pin{fill:var(--accent)}
+.logo .wave{stroke:var(--hero)}
+nav.main{display:flex;gap:4px;margin-left:12px;flex:1}
+nav.main a{text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500;font-size:.95rem;color:var(--muted)}
+nav.main a:hover{color:var(--ink);background:var(--surface-2)}
+nav.main a.on{color:var(--ink);background:var(--surface-2)}
+.top-tools{display:flex;align-items:center;gap:8px}
+.sel{appearance:none;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2353646C' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:10px;padding:7px 28px 7px 10px;font-size:.88rem;font-weight:500;cursor:pointer}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:40px;cursor:pointer}
+.burger svg{width:20px;height:20px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{background:var(--accent-hover)}
+.btn-ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-sm{padding:8px 14px;font-size:.9rem;border-radius:10px}
+.link{background:none;border:0;padding:0;color:var(--caspian);font-weight:600;cursor:pointer;text-decoration:none}
+.link:hover{text-decoration:underline}
+
+/* hero */
+.hero{background-color:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='120' viewBox='0 0 600 120'%3E%3Cg fill='none' stroke='%2322C3B5' stroke-opacity='.10' stroke-width='1.5'%3E%3Cpath d='M0 30c75-18 150-18 225 0s150 18 225 0 112-14 150-9'/%3E%3Cpath d='M0 70c75-18 150-18 225 0s150 18 225 0 112-14 150-9'/%3E%3Cpath d='M0 110c75-18 150-18 225 0s150 18 225 0 112-14 150-9'/%3E%3C/g%3E%3C/svg%3E");background-position:right -60px top 40px;background-repeat:no-repeat;background-size:900px auto}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:48px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C180 10 360 6 540 22s360 38 540 30 270-34 360-40V60H0z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C180 10 360 6 540 22s360 38 540 30 270-34 360-40V60H0z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding-top:56px;padding-bottom:96px;align-items:start;position:relative;z-index:1}
+.hero h1{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{margin-top:18px;font-size:1.08rem;max-width:34em;opacity:.86}
+.perks{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.perks li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.perks svg{flex:none;width:20px;height:20px;color:var(--accent);margin-top:2px}
+
+/* search card */
+.search{background:var(--surface);color:var(--ink);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:grid;gap:12px}
+.search .tabs{display:flex;gap:6px;background:var(--surface-2);padding:4px;border-radius:12px}
+.search .tabs button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font-weight:600;font-size:.9rem;color:var(--muted);cursor:pointer}
+.search .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.field{position:relative;display:grid;gap:4px}
+.field label{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1rem}
+.input:focus{outline:none;border-color:var(--caspian);box-shadow:0 0 0 3px color-mix(in srgb,var(--caspian) 22%,transparent)}
+textarea.input{min-height:92px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stop-row{display:flex;gap:8px;align-items:end}
+.stop-row .field{flex:1}
+.icon-btn{flex:none;width:44px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--muted)}
+.icon-btn:hover{color:var(--accent);border-color:var(--accent)}
+.combo-list{position:absolute;z-index:30;top:100%;left:0;right:0;margin:4px 0 0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:260px;overflow:auto}
+.combo-list li{padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.combo-list li small{color:var(--muted)}
+.combo-list li.on,.combo-list li:hover{background:var(--surface-2)}
+.combo-list li.empty{color:var(--muted);cursor:default}
+.swap{position:absolute;right:10px;top:31px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.swap svg{width:15px;height:15px}
+.has-swap .input{padding-right:48px}
+.form-note{font-size:.85rem;color:var(--muted)}
+.err{color:var(--danger);font-size:.88rem;font-weight:500}
+
+/* route ribbon */
+.ribbon-box{border:1px dashed var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.ribbon{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
+.ribbon li{display:flex;align-items:center;font-size:.9rem;font-weight:600}
+.ribbon .pt{display:flex;align-items:center;gap:6px}
+.ribbon .dot{width:10px;height:10px;border-radius:50%;background:var(--caspian);box-shadow:0 0 0 3px color-mix(in srgb,var(--caspian) 25%,transparent)}
+.ribbon li:first-child .dot{background:var(--saffron);box-shadow:0 0 0 3px color-mix(in srgb,var(--saffron) 30%,transparent)}
+.ribbon li:last-child .dot{background:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 20%,transparent)}
+.ribbon .leg{display:flex;align-items:center;gap:6px;margin:0 8px;color:var(--muted);font-weight:500;font-size:.78rem}
+.ribbon .leg::before,.ribbon .leg::after{content:"";width:16px;border-top:2px dotted var(--muted)}
+.ribbon-sum{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.9rem;color:var(--muted)}
+.ribbon-sum b{color:var(--ink);font-weight:700}
+.ribbon-hint{font-size:.9rem;color:var(--muted)}
+
+/* sections */
+section.block{padding:72px 0}
+section.block.alt{background:var(--surface)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.head p{color:var(--muted);max-width:40em;margin-top:8px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--saffron);margin-bottom:10px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.steps li{display:flex;gap:16px;align-items:baseline;padding:22px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps .n{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--saffron);min-width:1.4em;font-variant-numeric:tabular-nums}
+.steps span{font-weight:600;font-size:1.02rem}
+
+/* route cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.route-card{display:grid;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;transition:border-color .15s,transform .15s}
+section.alt .route-card{background:var(--bg)}
+.route-card:hover{border-color:var(--caspian);transform:translateY(-2px)}
+.route-card .rc-path{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem}
+.route-card .rc-path svg{width:18px;height:18px;color:var(--caspian);flex:none}
+.route-card .rc-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}
+.route-card .price{font-weight:700;color:var(--ink);font-size:1.05rem}
+
+/* tour cards */
+.tour{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+section.alt .tour{background:var(--bg)}
+.tour .art{aspect-ratio:5/3;display:block;position:relative}
+.tour .art svg{width:100%;height:100%;display:block}
+.tour .badge{position:absolute;left:12px;top:12px;background:rgba(10,30,36,.72);color:#fff;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.tour .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tour .desc{color:var(--muted);font-size:.93rem;flex:1}
+.tour .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+.tour .price{font-weight:700}
+.tour .price small{color:var(--muted);font-weight:500}
+.center{display:flex;justify-content:center;margin-top:26px}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border-top:2px solid var(--ink)}
+.features div{padding:22px 22px 24px 0;border-bottom:1px solid var(--line)}
+.features h3{font-family:var(--font-body);font-size:1.08rem;font-weight:700;margin-bottom:6px}
+.features p{color:var(--muted);font-size:.95rem;max-width:30em}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.aud div{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:.92rem}
+.aud svg{width:26px;height:26px;color:var(--caspian)}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px}
+.stars{color:var(--star);letter-spacing:2px}
+.review p{font-size:.95rem}
+.review .who{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:.88rem;color:var(--muted)}
+.ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--caspian);flex:none}
+.tag-demo{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px dashed var(--line)}
+
+/* telegram + cta */
+.tg{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.tg h3{font-size:1.25rem}
+.tg p{color:var(--muted);margin-top:6px}
+.cta{background:var(--hero);color:var(--hero-ink);border-radius:24px;padding:48px clamp(20px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta h2{max-width:18em}
+.cta p{opacity:.8;margin-top:10px;max-width:36em}
+
+/* page header */
+.page-head{background:var(--hero);color:var(--hero-ink);padding:40px 0 44px}
+.page-head h1{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.page-head p{margin-top:10px;opacity:.82;max-width:44em}
+
+/* transfer page */
+.transfer-layout{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start;padding-top:36px;padding-bottom:72px}
+.transfer-layout .search{position:sticky;top:88px;box-shadow:none;border:1px solid var(--line)}
+.filters{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.offers{display:grid;gap:14px}
+.offer{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.car-pic{height:76px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center}
+.car-pic svg{width:96px;height:44px;color:var(--caspian)}
+.offer h3{font-family:var(--font-body);font-size:1.05rem;font-weight:700}
+.offer .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.88rem;margin-top:4px}
+.offer .meta b{color:var(--ink)}
+.feat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.feat-chips span{font-size:.76rem;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.offer .pay{text-align:right;display:grid;gap:8px;justify-items:end}
+.offer .pay .p{font-size:1.35rem;font-weight:700;font-family:var(--font-display)}
+.offer .pay small{color:var(--muted);font-size:.8rem}
+.empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
+.summary-bar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+
+/* tours page */
+.tours-tools{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 22px}
+
+/* multi-day */
+.md-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;padding-top:36px;padding-bottom:72px}
+.md-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+.md-controls .field{min-width:170px}
+.day{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:12px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
+.day .dn{font-family:var(--font-display);font-weight:700;color:var(--saffron);font-size:1.1rem;align-self:center;min-width:76px}
+.day .dn small{display:block;font-family:var(--font-body);font-weight:500;color:var(--muted);font-size:.78rem}
+.day .dmeta{grid-column:2/4;font-size:.85rem;color:var(--muted);margin-top:-4px}
+.md-sum{position:sticky;top:88px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:12px}
+.md-sum dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0;font-size:.95rem}
+.md-sum dt{color:var(--muted)}
+.md-sum dd{margin:0;font-weight:600;text-align:right}
+.md-sum .total{font-family:var(--font-display);font-size:1.6rem;font-weight:700}
+
+/* faq */
+.faq{max-width:820px;padding:36px 0 72px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.06rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:var(--font-display);color:var(--caspian);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:var(--muted);max-width:62ch}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:36px;padding-bottom:72px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:14px}
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.cl li{display:grid;gap:2px}
+.cl small{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.cl b{font-weight:600}
+.msgr{display:flex;gap:8px;flex-wrap:wrap}
+
+/* footer */
+footer{background:var(--hero);color:var(--hero-ink);padding:52px 0 28px;margin-top:0}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+footer h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.93rem}
+footer a,footer .flink{color:var(--hero-ink);opacity:.85;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font-size:.93rem;text-align:left}
+footer a:hover,footer .flink:hover{opacity:1;text-decoration:underline}
+footer .logo{color:var(--hero-ink)}
+footer .small{font-size:.88rem;opacity:.75;margin-top:12px}
+footer .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:.85rem;opacity:.7}
+footer .sel{background-color:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--hero-ink)}
+footer .sel option{color:#10202A}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(5,20,25,.55);display:grid;place-items:center;padding:16px}
+.modal-box{background:var(--surface);color:var(--ink);border-radius:20px;width:min(560px,100%);max-height:calc(100% - 32px);overflow:auto;box-shadow:var(--shadow);position:relative}
+.modal-box.wide{width:min(760px,100%)}
+.modal-in{padding:26px;display:grid;gap:16px}
+.modal-close{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface-2);cursor:pointer;font-size:1.3rem;line-height:1;z-index:2}
+.modal .art svg{display:block;width:100%;height:220px}
+.sumtable{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.93rem;background:var(--bg);border-radius:12px;padding:14px}
+.sumtable dt{color:var(--muted)}
+.sumtable dd{margin:0;font-weight:600}
+.class-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.class-pick label{text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;display:grid;gap:2px;font-size:.88rem}
+.class-pick input{position:absolute;opacity:0}
+.class-pick label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.class-pick b{font-size:1rem}
+.checkbox{display:flex;gap:10px;align-items:center;font-size:.95rem}
+.checkbox input{width:18px;height:18px;accent-color:var(--accent)}
+.done{display:grid;gap:12px;text-align:center;justify-items:center;padding:12px 0}
+.done .ok{width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);display:grid;place-items:center}
+.done .ok svg{width:28px;height:28px}
+.incl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.92rem}
+.incl li::before{content:"✓ ";color:var(--ok);font-weight:700}
+
+/* ===== v2: gotrip-style layout, Azerbaijani details ===== */
+.hero2{position:relative;color:#fff;overflow:hidden;background:#0A1631;padding:64px 0 118px}
+.hero-bg{position:absolute;inset:0}
+.hero-bg svg{width:100%;height:100%;display:block}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,40,.55) 0%,rgba(8,18,40,.12) 50%,rgba(8,18,40,.55) 100%);pointer-events:none}
+.hero-in{position:relative;z-index:1;text-align:center;display:grid;justify-items:center;gap:14px}
+.hero2 h1{font-size:clamp(2rem,4.4vw,3.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;max-width:17em;color:#fff}
+.hero2 h1 em{font-style:normal;color:#2ED3C4}
+.hero2 .sub{max-width:40em;color:rgba(255,255,255,.88);font-size:1.05rem}
+.hero-search{width:100%;max-width:1060px;margin-top:20px;text-align:left}
+.hero-search .search{background:rgba(10,22,49,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);color:#fff;box-shadow:none;border-radius:18px;padding:18px 20px 20px}
+.hero-search .tabs{justify-self:end;background:rgba(255,255,255,.1)}
+.hero-search .tabs button{flex:none;padding:7px 14px;color:rgba(255,255,255,.78)}
+.hero-search .tabs button[aria-selected="true"]{background:#22C3B5;color:#0E1E3D}
+.hero-search .has-fi>label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-search .swap{top:9px}
+.hero-search .field label{color:rgba(255,255,255,.72)}
+.hero-search .input{background:#fff;color:#0E1E3D;border-color:transparent}
+.hero-search .input::placeholder{color:#7A8499}
+.hero-search .icon-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff}
+.hero-search .add-stop{border-color:rgba(255,255,255,.45);color:#fff}
+.hero-search .ribbon-box{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff}
+.hero-search .ribbon-sum,.hero-search .ribbon .leg,.hero-search .ribbon-hint,.hero-search .form-note{color:rgba(255,255,255,.75)}
+.hero-search .ribbon-sum b{color:#fff}
+.hero-search .ribbon li:last-child .dot{background:#fff}
+.hero-search .err{color:#FFA3A3}
+.pane{display:grid;gap:10px}
+.has-fi .input{padding-left:40px}
+.fi{position:absolute;left:15px;bottom:18px;width:11px;height:11px;border-radius:50%;z-index:1;pointer-events:none}
+.fi-from{background:#22C3B5;box-shadow:0 0 0 3px rgba(34,195,181,.25)}
+.fi-stop{border:2px solid #8C97AB}
+.fi-to{background:#0E1E3D;box-shadow:0 0 0 3px rgba(14,30,61,.18)}
+.add-stop{border:1.5px dashed var(--line);background:transparent;color:var(--caspian);border-radius:12px;padding:12px;font-weight:600;cursor:pointer;width:100%}
+.add-stop:hover{border-style:solid}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.row3 .btn-find{grid-column:1/-1;min-height:50px;font-size:1rem}
+@media (min-width:861px){.hero-search .row3{grid-template-columns:1fr 150px 1.3fr}.hero-search .row3 .btn-find{grid-column:auto}}
+
+.perks-wrap{position:relative;z-index:2;margin-top:-70px}
+.perks-card{list-style:none;margin:0;padding:30px 20px 24px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;overflow:hidden}
+.perks-card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--hero) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cg fill='none' stroke='%2322C3B5' stroke-width='1.6'%3E%3Cpath d='M12 1.5 17.5 6 12 10.5 6.5 6z'/%3E%3Cpath d='M0 6h5M19 6h5'/%3E%3C/g%3E%3Ccircle cx='12' cy='6' r='1.6' fill='%2322C3B5'/%3E%3C/svg%3E") repeat-x center/24px 10px}
+.perks-card li{display:grid;justify-items:center;text-align:center;gap:10px;font-weight:500;font-size:.95rem;line-height:1.35}
+.perks-card svg{width:34px;height:34px;color:var(--caspian)}
+
+.orn{display:block;width:96px;height:12px;margin-top:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cg fill='none' stroke='%2322C3B5' stroke-width='1.6'%3E%3Cpath d='M12 1.5 17.5 6 12 10.5 6.5 6z'/%3E%3Cpath d='M0 6h5M19 6h5'/%3E%3C/g%3E%3Ccircle cx='12' cy='6' r='1.6' fill='%2322C3B5'/%3E%3C/svg%3E") repeat-x 0 0/24px 12px}
+.head p{margin-top:12px}
+
+.steps2{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px 44px}
+.steps2 .sn{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.steps2 .sn span{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--caspian);line-height:1;font-variant-numeric:tabular-nums}
+.steps2 .sn::after{content:"";flex:1;height:2px;background:var(--accent)}
+.steps2 h3{font-size:1.05rem;margin-bottom:6px}
+.steps2 p{color:var(--muted);font-size:.93rem}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.tile{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;background:#0E1E3D;color:#fff;font:inherit}
+.tile.big{grid-column:span 2}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}
+.tile:hover svg{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,40,0) 35%,rgba(8,18,40,.8) 100%)}
+.tile-txt{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:grid;gap:4px}
+.tile-name{font-weight:700;font-size:1.05rem;line-height:1.25}
+.tile-meta{font-size:.85rem;color:rgba(255,255,255,.88)}
+.tile-meta b{color:#2ED3C4}
+
+.tours2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.tours2 .tour .art{aspect-ratio:16/8}
+.tours2 .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.btn-wide{display:flex;width:100%;margin-top:24px;padding:15px;font-size:1rem}
+
+.features2{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px}
+.features2 div{padding-left:24px;position:relative}
+.features2 div::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.features2 h3{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+.features2 p{color:var(--muted)}
+
+.chat-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:9px;background:var(--accent);color:var(--accent-ink);padding:12px 18px;border-radius:999px 999px 6px 999px;font-weight:700;font-size:.92rem;text-decoration:none;box-shadow:var(--shadow)}
+.chat-fab:hover{background:var(--accent-hover)}
+.dot-on{width:9px;height:9px;border-radius:50%;background:#1F7A4D;box-shadow:0 0 0 3px rgba(255,255,255,.6)}
+footer{position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cg fill='none' stroke='%2322C3B5' stroke-width='1.6'%3E%3Cpath d='M12 1.5 17.5 6 12 10.5 6.5 6z'/%3E%3Cpath d='M0 6h5M19 6h5'/%3E%3C/g%3E%3Ccircle cx='12' cy='6' r='1.6' fill='%2322C3B5'/%3E%3C/svg%3E") repeat-x center/24px 10px;opacity:.7}
+
+@media (max-width:860px){
+  .perks-card{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .steps2{grid-template-columns:1fr 1fr;gap:26px 22px}
+  .tiles{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .features2{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .hero2{padding:30px 0 92px}
+  .hero2 h1{font-size:1.85rem}
+  .hero2 .sub{font-size:.95rem}
+  .hero-search{margin-top:8px}
+  .hero-search .search{padding:14px;border-radius:16px}
+  .perks-wrap{margin-top:-58px}
+  .perks-card{padding:24px 12px 16px;gap:16px 8px}
+  .perks-card li{font-size:.8rem}
+  .perks-card svg{width:28px;height:28px}
+  .steps2{gap:22px 16px}
+  .steps2 .sn span{font-size:1.9rem}
+  .steps2 h3{font-size:.95rem}
+  .steps2 p{font-size:.84rem}
+  .tiles{grid-auto-rows:150px;gap:10px}
+  .tile-txt{left:12px;right:12px;bottom:10px}
+  .tile-name{font-size:.9rem}
+  .tile-meta{font-size:.74rem}
+  .features2 h3{font-size:1.02rem}
+  .chat-fab{right:12px;bottom:12px;padding:14px;border-radius:50%;width:54px;height:54px;justify-content:center}
+  .chat-fab .fab-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .chat-fab .dot-on{position:absolute;top:4px;right:4px}
+  body[data-route="multi-day"] .chat-fab{bottom:86px}
+}
+/* shared bits used by the mobile layout */
+body{overflow-x:clip}
+button,a,select,input,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.input{scroll-margin-top:96px}
+input[type="date"].input{-webkit-appearance:none;appearance:none;min-height:50px}
+.offer .pay>div{display:grid;gap:2px;justify-items:end}
+.nav-login,.m-only,.md-bar{display:none}
+.transfer-layout>*,.md-layout>*,.hero .wrap>*,.steps li,.perks li,.aud div,.offer>*{min-width:0}
+.steps span,.perks span,.aud span{overflow-wrap:break-word;hyphens:auto}
+
+/* responsive */
+@media (max-width:1020px){
+  .hero .wrap{grid-template-columns:1fr;gap:32px}
+  .aud{grid-template-columns:repeat(4,1fr)}
+  .transfer-layout,.md-layout{grid-template-columns:1fr}
+  .transfer-layout .search,.md-sum{position:static}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .top .wrap{gap:8px;height:60px}
+  .top-tools{margin-left:auto;gap:6px}
+  .top-login{display:none}
+  nav.main{display:none;position:absolute;top:60px;left:0;right:0;background:var(--surface);flex-direction:column;gap:2px;padding:8px 16px 18px;border-bottom:1px solid var(--line);margin:0;box-shadow:var(--shadow)}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 12px;font-size:1.05rem;color:var(--ink)}
+  .nav-login{display:flex;margin-top:8px;padding:14px}
+  .burger{display:grid;place-items:center}
+  .grid3,.reviews{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1fr}
+  .m-only{display:inline-flex}
+  /* transfer: once results are shown, the form folds away behind "Change route" */
+  #trSearch.is-collapsed{display:none}
+  .transfer-layout{padding-top:20px;gap:16px}
+  .page-head{padding:26px 0 28px}
+}
+@media (max-width:600px){
+  .demo{font-size:.74rem;padding:5px 12px}
+  .sel{font-size:16px;padding:6px 26px 6px 9px;background-position:right 8px center}
+  .logo{font-size:1.1rem}
+  .logo svg{width:26px;height:26px}
+
+  /* hero: headline → search → perks, so the form is on the first screen */
+  .hero .wrap{display:flex;flex-direction:column;gap:18px;padding-top:26px;padding-bottom:64px}
+  .hero .wrap>div:first-child{display:contents}
+  .hero h1{order:1;font-size:1.75rem}
+  .hero .sub{order:2;margin:0;font-size:.98rem}
+  #homeSearch{order:3}
+  .perks{order:4;margin:0;grid-template-columns:1fr 1fr;gap:8px}
+  .perks li{font-size:.8rem;line-height:1.35;padding:10px;gap:7px}
+  .perks svg{width:16px;height:16px;margin-top:1px}
+  .search{padding:16px;border-radius:18px;gap:10px}
+  .ribbon-box{padding:12px}
+  .ribbon-sum{gap:4px 14px;font-size:.85rem}
+
+  section.block{padding:44px 0}
+  .head{margin-bottom:18px;gap:10px}
+  .head p{font-size:.93rem}
+
+  /* horizontal swipe rows instead of long stacks */
+  .scroller{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px;scrollbar-width:none}
+  .scroller::-webkit-scrollbar{display:none}
+  .scroller>*{scroll-snap-align:start}
+  #homeRoutes{grid-auto-columns:72%}
+  #homeMore{display:none}
+  .center{margin-top:14px}
+  .route-card:hover{transform:none}
+  .route-card .rc-meta{flex-direction:column;align-items:flex-start;gap:4px}
+
+  .hscroll{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:2px 16px 6px;scrollbar-width:none}
+  .hscroll::-webkit-scrollbar{display:none}
+  .hscroll .chip{flex:none}
+  .tours-tools{margin:20px 0 16px}
+
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li{padding:14px 12px;gap:10px;align-items:center}
+  .steps .n{font-size:1.3rem}
+  .steps span{font-size:.88rem;line-height:1.3}
+
+  .features div{padding:16px 0}
+  .aud{grid-template-columns:1fr 1fr;gap:8px}
+  .aud div{flex-direction:row;align-items:center;padding:12px;font-size:.84rem;line-height:1.3;gap:10px}
+  .aud svg{width:22px;height:22px;flex:none}
+
+  .tg{padding:20px;border-radius:16px}
+  .tg .btn,.cta .btn{width:100%}
+  .cta{padding:28px 20px;border-radius:18px}
+
+  .row2{grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{grid-template-columns:1fr}
+
+  /* transfer results */
+  .filters{flex-direction:column;align-items:stretch;gap:10px}
+  .filters .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none;width:calc(100% + 32px);max-width:100vw;box-sizing:border-box}
+  .filters .chips::-webkit-scrollbar{display:none}
+  .filters .chip{flex:none}
+  .filters label{justify-content:space-between}
+  .filters .sel{flex:1;min-width:0;width:100%}
+  .summary-bar{padding:14px}
+  .offer{grid-template-columns:1fr;gap:10px;padding:14px}
+  .car-pic{display:none}
+  .offer .pay{display:flex;justify-content:space-between;align-items:center;text-align:left;border-top:1px solid var(--line);padding-top:12px}
+  .offer .pay .p{font-size:1.25rem}
+  .offer .pay>div{justify-items:start}
+  .offer .pay .btn{padding:12px 18px}
+
+  /* multi-day */
+  .md-layout{padding-top:20px;padding-bottom:40px}
+  .md-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .md-controls .field{min-width:0}
+  .md-controls .btn{grid-column:1/-1}
+  .day{grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}
+  .day .dn{grid-column:1;grid-row:1}
+  .day [data-mdrm]{grid-column:2;grid-row:1;justify-self:end;width:40px;height:40px}
+  .day .f1{grid-column:1;grid-row:2}
+  .day .f2{grid-column:2;grid-row:2}
+  .day .dmeta{grid-column:1/-1;grid-row:3;margin:0}
+  .day select.input{padding:11px 10px;font-size:.95rem}
+  #mdAdd{width:100%}
+  body[data-route="multi-day"] .md-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(0,0,0,.35)}
+  .md-bar small{display:block;color:var(--muted);font-size:.78rem}
+  .md-bar b{font-family:var(--font-display);font-size:1.25rem}
+  body[data-route="multi-day"] footer{padding-bottom:110px}
+
+  /* modals become bottom sheets */
+  .modal{place-items:end center;padding:0}
+  .modal-box,.modal-box.wide{width:100%;max-height:92%;border-radius:20px 20px 0 0}
+  .modal-in{padding:20px 16px calc(20px + env(safe-area-inset-bottom));gap:14px}
+  .modal .art svg{height:150px}
+  .modal-close{top:10px;right:10px}
+  .class-pick{grid-template-columns:repeat(3,1fr);gap:6px}
+  .class-pick label{padding:9px 8px;font-size:.78rem}
+  .class-pick b{font-size:.95rem}
+  .sumtable{font-size:.88rem;gap:6px 12px}
+  .incl{grid-template-columns:1fr 1fr;font-size:.86rem}
+  .combo-list{max-height:220px}
+
+  footer{padding-top:40px}
+  footer .cols{grid-template-columns:1fr 1fr;gap:28px 16px}
+  footer .cols>div:first-child{grid-column:1/-1}
+}
+@media (max-width:360px){
+  .perks,.row2{grid-template-columns:1fr}
+  .md-controls{grid-template-columns:1fr}
+  .class-pick{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo" data-i18n="demo_banner"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="AzTripGo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path class="pin" d="M16 2C10 2 5.5 6.5 5.5 12.3 5.5 20 16 30 16 30S26.5 20 26.5 12.3C26.5 6.5 22 2 16 2Z"/><path class="wave" d="M10 13.5c2-1.6 4-1.6 6 0s4 1.6 6 0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      <span>AzTrip<span class="go">Go</span></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#transfer" data-route="transfer" data-i18n="nav_transfer"></a>
+      <a href="#tours" data-route="tours" data-i18n="nav_tours"></a>
+      <a href="#multi-day" data-route="multi-day" data-i18n="nav_multi"></a>
+      <a href="#faq" data-route="faq" data-i18n="nav_faq"></a>
+      <a href="#contact" data-route="contact" data-i18n="nav_contact"></a>
+      <button class="btn btn-accent nav-login" type="button" data-open="login" data-i18n="login"></button>
+    </nav>
+    <div class="top-tools">
+      <select class="sel" id="curTop" aria-label="Currency"></select>
+      <select class="sel" id="langTop" aria-label="Language"></select>
+      <button class="btn btn-ghost btn-sm top-login" type="button" data-open="login" data-i18n="login"></button>
+      <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="page-home">
+  <section class="hero2">
+    <div class="hero-bg" id="heroArt" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <h1 id="heroTitle"></h1>
+      <p class="sub" data-i18n="hero_sub"></p>
+      <div id="homeSearch" class="hero-search"></div>
+    </div>
+  </section>
+  <div class="wrap perks-wrap"><ul class="perks-card" id="perks"></ul></div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head"><div><h2 data-i18n="how_title"></h2><span class="orn" aria-hidden="true"></span></div></div>
+      <ol class="steps2" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head"><div><h2 data-i18n="routes_title"></h2><span class="orn" aria-hidden="true"></span><p data-i18n="routes_sub"></p></div></div>
+      <div class="tiles" id="homeRoutes"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head"><div><h2 data-i18n="tours_title"></h2><span class="orn" aria-hidden="true"></span><p data-i18n="tours_sub"></p></div></div>
+      <div class="tours2 scroller" id="homeTours"></div>
+      <a class="btn btn-accent btn-wide" href="#tours" data-i18n="all_tours_btn"></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head"><div><h2 data-i18n="features_title"></h2><span class="orn" aria-hidden="true"></span><p data-i18n="features_sub"></p></div></div>
+      <div class="features2" id="features"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head"><div><h2 data-i18n="aud_title"></h2><span class="orn" aria-hidden="true"></span></div></div>
+      <div class="aud" id="aud"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head"><div><h2 data-i18n="rev_title"></h2><span class="orn" aria-hidden="true"></span></div><span class="tag-demo" data-i18n="rev_demo"></span></div>
+      <div class="reviews scroller" id="reviews"></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2 data-i18n="cta_title"></h2><p data-i18n="cta_text"></p></div>
+        <a class="btn btn-accent" href="#multi-day" data-i18n="cta_btn"></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TRANSFER -->
+<div class="page" id="page-transfer" hidden>
+  <div class="page-head"><div class="wrap"><h1 data-i18n="tr_title"></h1><p data-i18n="tr_sub"></p></div></div>
+  <div class="wrap transfer-layout">
+    <div id="trSearch"></div>
+    <div id="trResults"></div>
+  </div>
+</div>
+
+<!-- TOURS -->
+<div class="page" id="page-tours" hidden>
+  <div class="page-head"><div class="wrap"><h1 data-i18n="tours_page_title"></h1><p data-i18n="tours_page_sub"></p></div></div>
+  <div class="wrap" style="padding-bottom:72px">
+    <div class="tours-tools chips hscroll" id="tourFilters"></div>
+    <div class="grid3" id="toursGrid"></div>
+  </div>
+</div>
+
+<!-- MULTI-DAY -->
+<div class="page" id="page-multi-day" hidden>
+  <div class="page-head"><div class="wrap"><h1 data-i18n="md_title"></h1><p data-i18n="md_sub"></p></div></div>
+  <div class="wrap md-layout">
+    <div>
+      <div class="md-controls">
+        <div class="field"><label for="mdStart" data-i18n="md_start"></label><input class="input" type="date" id="mdStart"></div>
+        <div class="field"><label for="mdClass" data-i18n="car_class"></label><select class="input" id="mdClass"></select></div>
+        <button class="btn btn-line" type="button" id="mdPreset" data-i18n="md_preset"></button>
+      </div>
+      <div id="mdDays"></div>
+      <button class="btn btn-ghost" type="button" id="mdAdd" data-i18n="md_add"></button>
+    </div>
+    <aside class="md-sum" id="mdSum"></aside>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="page" id="page-faq" hidden>
+  <div class="page-head"><div class="wrap"><h1 data-i18n="faq_title"></h1><p data-i18n="faq_sub"></p></div></div>
+  <div class="wrap"><div class="faq" id="faqList"></div></div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact" hidden>
+  <div class="page-head"><div class="wrap"><h1 data-i18n="ct_title"></h1><p data-i18n="ct_sub"></p></div></div>
+  <div class="wrap contact">
+    <div class="card">
+      <ul class="cl" id="contactList"></ul>
+      <div class="msgr" id="messengers"></div>
+    </div>
+    <form class="card" id="contactForm" novalidate>
+      <h3 data-i18n="ct_form"></h3>
+      <div class="field"><label for="cName" data-i18n="b_name"></label><input class="input" id="cName" required></div>
+      <div class="field"><label for="cMail" data-i18n="b_contact"></label><input class="input" id="cMail" required></div>
+      <div class="field"><label for="cMsg" data-i18n="ct_msg"></label><textarea class="input" id="cMsg" required></textarea></div>
+      <p class="err" id="cErr" hidden></p>
+      <button class="btn btn-accent" type="submit" data-i18n="ct_send"></button>
+    </form>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="pin" d="M16 2C10 2 5.5 6.5 5.5 12.3 5.5 20 16 30 16 30S26.5 20 26.5 12.3C26.5 6.5 22 2 16 2Z"/><path class="wave" d="M10 13.5c2-1.6 4-1.6 6 0s4 1.6 6 0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>AzTrip<span class="go">Go</span></span></a>
+        <p class="small" data-i18n="ft_about"></p>
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <select class="sel" id="curFoot" aria-label="Currency"></select>
+          <select class="sel" id="langFoot" aria-label="Language"></select>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="ft_services"></h4>
+        <ul>
+          <li><a href="#transfer" data-i18n="nav_transfer"></a></li>
+          <li><a href="#tours" data-i18n="nav_tours"></a></li>
+          <li><a href="#multi-day" data-i18n="nav_multi"></a></li>
+          <li><a href="#faq" data-i18n="nav_faq"></a></li>
+          <li><button class="flink" type="button" data-open="driver" data-i18n="be_driver"></button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="ft_contacts"></h4>
+        <ul id="footContacts"></ul>
+      </div>
+      <div>
+        <h4 data-i18n="ft_follow"></h4>
+        <ul>
+          <li><a href="https://instagram.com/">Instagram</a></li>
+          <li><a href="https://facebook.com/">Facebook</a></li>
+          <li><a href="https://t.me/">Telegram</a></li>
+          <li><a href="https://www.tripadvisor.com/">Tripadvisor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span id="year"></span> AzTripGo</span>
+      <span style="display:flex;gap:18px;flex-wrap:wrap">
+        <button class="flink" type="button" data-open="terms" data-i18n="terms"></button>
+        <button class="flink" type="button" data-open="privacy" data-i18n="privacy"></button>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<a class="chat-fab" id="chatFab" href="https://wa.me/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span class="fab-txt" data-i18n="chat_fab"></span><span class="dot-on" aria-hidden="true"></span></a>
+<div class="md-bar" id="mdBar"></div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" type="button" id="modalClose" aria-label="Close">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============ CONFIG: replace with your real data ============ */
+const CONTACT = {
+  phone: "+994 00 000 00 00",
+  email: "info@aztripgo.com",
+  whatsapp: "https://wa.me/",
+  telegram: "https://t.me/",
+  viber: "viber://chat"
+};
+
+/* ============ DATA ============ */
+const LANGS = {ru:"RU", en:"EN", az:"AZ"};
+const CUR = {
+  AZN:{rate:1,    sym:"₼", pre:false},
+  USD:{rate:0.588,sym:"$", pre:true},
+  EUR:{rate:0.51, sym:"€", pre:true},
+  RUB:{rate:47,   sym:"₽", pre:false},
+  TRY:{rate:24.5, sym:"₺", pre:false},
+  GEL:{rate:1.6,  sym:"₾", pre:false}
+};
+const PLACES = [
+ {id:"gyd",ru:"Аэропорт Баку (GYD)",en:"Baku Airport (GYD)",az:"Bakı Hava Limanı (GYD)",lat:40.4675,lon:50.0467,al:["аэропорт","airport","hava liman","gyd"]},
+ {id:"baku",ru:"Баку",en:"Baku",az:"Bakı",lat:40.4093,lon:49.8671,al:["баку","baku","bakı","baki"]},
+ {id:"sumgait",ru:"Сумгаит",en:"Sumgait",az:"Sumqayıt",lat:40.5897,lon:49.6686,al:["сумгаит","sumgait","sumqayıt"]},
+ {id:"gobustan",ru:"Гобустан",en:"Gobustan",az:"Qobustan",lat:40.1125,lon:49.3747,al:["гобустан","gobustan","qobustan"]},
+ {id:"yanardag",ru:"Янардаг",en:"Yanar Dag",az:"Yanardağ",lat:40.5017,lon:49.8911,al:["янардаг","yanar","yanardağ"]},
+ {id:"shamakhi",ru:"Шемаха",en:"Shamakhi",az:"Şamaxı",lat:40.6314,lon:48.6414,al:["шемах","shamakh","şamax","samax"]},
+ {id:"lahij",ru:"Лагич",en:"Lahij",az:"Lahıc",lat:40.8461,lon:48.3889,al:["лагич","lahij","lahıc","lahic"]},
+ {id:"ismayilli",ru:"Исмаиллы",en:"Ismayilli",az:"İsmayıllı",lat:40.787,lon:48.1514,al:["исмаилл","ismayill","ismayıll","i̇smayıll"]},
+ {id:"gabala",ru:"Габала",en:"Gabala",az:"Qəbələ",lat:40.9814,lon:47.8458,al:["габал","gabala","qəbələ","qabala"]},
+ {id:"sheki",ru:"Шеки",en:"Sheki",az:"Şəki",lat:41.1919,lon:47.1706,al:["шеки","sheki","şəki","seki"]},
+ {id:"quba",ru:"Губа",en:"Quba",az:"Quba",lat:41.3611,lon:48.5134,al:["губ","quba","guba","куба","кубу"]},
+ {id:"khinalug",ru:"Хыналыг",en:"Khinalug",az:"Xınalıq",lat:41.1786,lon:48.1272,al:["хыналыг","khinalug","xınalıq","xinaliq"]},
+ {id:"shahdag",ru:"Шахдаг (курорт)",en:"Shahdag resort",az:"Şahdağ kurortu",lat:41.322,lon:48.158,al:["шахдаг","shahdag","şahdağ"]},
+ {id:"ganja",ru:"Гянджа",en:"Ganja",az:"Gəncə",lat:40.6828,lon:46.3606,al:["гяндж","ganja","gəncə","gence"]},
+ {id:"naftalan",ru:"Нафталан",en:"Naftalan",az:"Naftalan",lat:40.5067,lon:46.825,al:["нафталан","naftalan"]},
+ {id:"mingachevir",ru:"Мингечевир",en:"Mingachevir",az:"Mingəçevir",lat:40.7703,lon:47.0496,al:["мингечевир","mingachevir","mingəçevir"]},
+ {id:"zagatala",ru:"Закаталы",en:"Zagatala",az:"Zaqatala",lat:41.6336,lon:46.6433,al:["закатал","zagatala","zaqatala"]},
+ {id:"lankaran",ru:"Ленкорань",en:"Lankaran",az:"Lənkəran",lat:38.7529,lon:48.8475,al:["ленкоран","lankaran","lənkəran"]},
+ {id:"redbridge",ru:"Граница с Грузией (Красный мост)",en:"Georgian border (Red Bridge)",az:"Gürcüstan sərhədi (Qırmızı Körpü)",lat:41.3297,lon:45.0756,al:["красный мост","red bridge","qırmızı körpü","границ","border","sərhəd"]},
+ {id:"tbilisi",ru:"Тбилиси (Грузия)",en:"Tbilisi (Georgia)",az:"Tbilisi (Gürcüstan)",lat:41.7151,lon:44.8271,al:["тбилиси","tbilisi"]}
+];
+const CROSS = new Set(["tbilisi"]);
+const RATES = {sedan:{km:.55,min:30,seats:4}, suv:{km:.75,min:45,seats:4}, minivan:{km:.85,min:50,seats:7}};
+
+const DRIVERS = [
+ {ru:"Эльчин",en:"Elchin",az:"Elçin",car:"Toyota Prius",cls:"sedan",year:2021,rating:4.97,rev:312,langs:"AZ · RU · EN",f:["wifi","ac","water"],k:1.0,c:"#0B5563"},
+ {ru:"Фарид",en:"Farid",az:"Fərid",car:"Toyota Camry",cls:"sedan",year:2022,rating:4.96,rev:403,langs:"AZ · RU · EN · TR",f:["wifi","ac","water","child"],k:1.08,c:"#7A3B5E"},
+ {ru:"Рашад",en:"Rashad",az:"Rəşad",car:"Hyundai Sonata",cls:"sedan",year:2020,rating:4.93,rev:184,langs:"AZ · RU · TR",f:["ac","water"],k:.96,c:"#5A6B2E"},
+ {ru:"Самир",en:"Samir",az:"Samir",car:"Mercedes-Benz Vito",cls:"minivan",year:2021,rating:4.98,rev:251,langs:"AZ · RU · EN",f:["wifi","ac","water","child"],k:1.05,c:"#8A5A1E"},
+ {ru:"Анар",en:"Anar",az:"Anar",car:"Kia Carnival",cls:"minivan",year:2022,rating:4.9,rev:97,langs:"AZ · RU",f:["ac","water","child"],k:.97,c:"#2E5A8A"},
+ {ru:"Турал",en:"Tural",az:"Tural",car:"Toyota Land Cruiser Prado",cls:"suv",year:2020,rating:4.95,rev:129,langs:"AZ · EN · TR",f:["wifi","ac","water","4x4"],k:1.06,c:"#B3263A"},
+ {ru:"Вугар",en:"Vugar",az:"Vüqar",car:"Mitsubishi Pajero",cls:"suv",year:2019,rating:4.91,rev:76,langs:"AZ · RU",f:["ac","water","4x4"],k:.95,c:"#3E6E4A"}
+];
+
+const TOURS = [
+ {id:"baku-old",kind:"city",hours:5,km:40,stops:["baku","baku"],tags:["short","absheron"],
+  ru:["Старый Баку и Бульвар","Ичеришехер, Девичья башня, Дворец Ширваншахов, Центр Гейдара Алиева и вечерний Бульвар."],
+  en:["Old Baku & the Boulevard","Icherisheher, the Maiden Tower, the Shirvanshahs' Palace, the Heydar Aliyev Center and the evening Boulevard."],
+  az:["İçərişəhər və Bulvar","İçərişəhər, Qız qalası, Şirvanşahlar sarayı, Heydər Əliyev Mərkəzi və axşam Bulvarı."]},
+ {id:"gobustan",kind:"rocks",hours:5,km:140,stops:["baku","gobustan","baku"],tags:["short","absheron"],
+  ru:["Гобустан и грязевые вулканы","Наскальные рисунки возрастом в тысячи лет, камень Гавал-даш и бурлящие грязевые вулканы у Каспия."],
+  en:["Gobustan & mud volcanoes","Rock carvings thousands of years old, the Gaval-dash stone and bubbling mud volcanoes by the Caspian."],
+  az:["Qobustan və palçıq vulkanları","Minilliklər yaşı olan qayaüstü təsvirlər, Qavaldaş daşı və Xəzər sahilində palçıq vulkanları."]},
+ {id:"fire",kind:"fire",hours:4,km:70,stops:["baku","yanardag","baku"],tags:["short","absheron"],
+  ru:["Огни Абшерона: Атешгях и Янардаг","Храм огнепоклонников и склон, который горит без перерыва десятилетиями. Лучше ехать к закату."],
+  en:["Absheron fire: Ateshgah & Yanar Dag","The fire temple and a hillside that has burned without a break for decades. Best at sunset."],
+  az:["Abşeronun odları: Atəşgah və Yanardağ","Atəşgah məbədi və onilliklərdir sönməyən Yanardağ. Gün batımında getmək daha gözəldir."]},
+ {id:"shamakhi",kind:"village",hours:11,km:400,stops:["baku","shamakhi","lahij","ismayilli","baku"],tags:["full","mountains"],
+  ru:["Шемаха, Лагич и Исмаиллы","Джума-мечеть Шемахи, мощёная улица медников в Лагиче и обед в горах Исмаиллы."],
+  en:["Shamakhi, Lahij & Ismayilli","Shamakhi's Juma Mosque, Lahij's cobbled coppersmith street and lunch in the Ismayilli hills."],
+  az:["Şamaxı, Lahıc və İsmayıllı","Şamaxı Cümə məscidi, Lahıcın daş döşənmiş misgərlər küçəsi və İsmayıllı dağlarında nahar."]},
+ {id:"quba",kind:"mountains",hours:12,km:420,stops:["baku","quba","khinalug","baku"],tags:["full","mountains"],
+  ru:["Губа и Хыналыг","Красная Слобода, каньон Гудиалчай и высокогорное село Хыналыг на высоте около 2300 м."],
+  en:["Quba & Khinalug","The Red Village, the Gudiyalchay canyon and the high mountain village of Khinalug at about 2,300 m."],
+  az:["Quba və Xınalıq","Qırmızı Qəsəbə, Qudyalçay kanyonu və təxminən 2300 m yüksəklikdə Xınalıq kəndi."]},
+ {id:"sheki",kind:"village",hours:13,km:640,stops:["baku","shamakhi","sheki","baku"],tags:["full","mountains"],
+  ru:["Шеки: Ханский дворец и Киш","Дворец шекинских ханов с витражами шебеке, караван-сарай, храм в Кише и шекинская пахлава."],
+  en:["Sheki: the Khan's Palace & Kish","The Khan's Palace with shebeke stained glass, the caravanserai, the church at Kish and Sheki halva."],
+  az:["Şəki: Xan sarayı və Kiş","Şəbəkəli Xan sarayı, karvansara, Kiş məbədi və Şəki halvası."]},
+ {id:"gabala",kind:"forest",hours:12,km:460,stops:["baku","gabala","baku"],tags:["full","mountains"],
+  ru:["Габала: Туфандаг и озеро Нохур","Канатная дорога на Туфандаг, водопад Семь красавиц и тихое лесное озеро Нохур."],
+  en:["Gabala: Tufandag & Lake Nohur","The Tufandag cable car, the Seven Beauties waterfall and quiet Lake Nohur in the forest."],
+  az:["Qəbələ: Tufandağ və Nohur gölü","Tufandağ kanat yolu, Yeddi Gözəl şəlaləsi və meşədəki sakit Nohur gölü."]},
+ {id:"shahdag",kind:"mountains",hours:10,km:400,stops:["baku","quba","shahdag","baku"],tags:["full","mountains"],
+  ru:["Шахдаг: горы и подъёмники","Курорт у подножия Шахдага: зимой лыжи, летом подъёмники, тропы и смотровые площадки."],
+  en:["Shahdag: peaks and lifts","The resort below Shahdag: skiing in winter, lifts, trails and viewpoints in summer."],
+  az:["Şahdağ: dağlar və kanatlar","Şahdağ ətəyində kurort: qışda xizək, yayda kanatlar, cığırlar və seyr meydançaları."]},
+ {id:"lankaran",kind:"sea",hours:13,km:560,stops:["baku","lankaran","baku"],tags:["full"],
+  ru:["Ленкорань и Талышские горы","Чайные плантации, реликтовые леса Гирканского парка, водопады и южный берег Каспия."],
+  en:["Lankaran & the Talysh mountains","Tea plantations, Hirkan relict forests, waterfalls and the southern Caspian shore."],
+  az:["Lənkəran və Talış dağları","Çay plantasiyaları, Hirkan relikt meşələri, şəlalələr və cənub Xəzər sahili."]}
+];
+
+const POPULAR = [["gyd","baku"],["baku","sheki"],["baku","gabala"],["baku","quba"],["baku","shahdag"],["baku","tbilisi"]];
+
+const REVIEWS = [
+ {n:"Ирина",from:"Москва",t:"Водитель ждал в аэропорту с табличкой в три часа ночи, в машине была вода и зарядка. По дороге в Шеки остановились у озера, о котором мы даже не знали."},
+ {n:"Daniel",from:"Berlin",t:"We booked Quba and Khinalug for a family of five. The minivan was spotless and our driver knew every viewpoint. Fixed price, no surprises."},
+ {n:"Олег",from:"Алматы",t:"Ездили на Янардаг к закату и потом в Гобустан. Всё по времени, без спешки. Отдельное спасибо за совет, где поесть кутабы."},
+ {n:"Leyla",from:"İstanbul",t:"Bakı–Qəbələ–Şəki marşrutunu üç günə keçdik. Sürücü çox nəzakətli idi, maşın təmiz, hər yerdə vaxtında."},
+ {n:"Марина",from:"Минск",t:"Брали трансфер Баку — Тбилиси. Водитель помог на границе и подсказал, где поменять деньги. Очень спокойная поездка."},
+ {n:"Tom",from:"London",t:"Booked with no deposit the night before. Our driver suggested a winery near Ismayilli on the way back — best detour of the trip."}
+];
+
+const ICONS = {
+ kids:'<circle cx="9" cy="7" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M14 21v-1a3 3 0 0 1 6 0v1"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
+ camera:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>',
+ friends:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/>',
+ older:'<circle cx="11" cy="5" r="2.5"/><path d="M11 8v7M8 21l3-6 3 6M17 12v9M11 11l6 1"/>',
+ ski:'<circle cx="15" cy="5" r="2"/><path d="M3 20l18-6M6 11l5 3 2-5 4 3"/>',
+ food:'<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-2 6 0 8v10"/>',
+ wine:'<path d="M8 3h8l-1 6a3 3 0 0 1-6 0zM12 12v8M8 21h8"/>',
+ history:'<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/>',
+ night:'<path d="M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z"/>',
+ trek:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>'
+};
+const AUD = ["kids","heart","brief","camera","friends","older","ski","food","wine","history","night","trek"];
+
+/* ============ TRANSLATIONS ============ */
+const I18N = {
+ru:{
+ transfer_word:"Трансфер",chat_fab:"Напишите нам, мы онлайн",tours_sub:"Готовые маршруты на день: лучшие места рядом с Баку и в горах. Маршрут можно менять по ходу.",all_tours_btn:"Все туры",features_sub:"Мы делаем поездку удобной от первого клика до последнего километра.",
+ sd1:"Укажите город или аэропорт, куда хотите заехать, и дату поездки.",sd2:"Добавьте места по пути: Шемаха, Лагич, водопад или винодельня.",sd3:"Сразу увидите расстояние и время в пути. Остановки на осмотр не ограничены.",sd4:"Сравните водителей по машине, фото, языкам и отзывам.",sd5:"Без предоплаты. Отменить можно бесплатно.",sd6:"Получите телефон и WhatsApp водителя, обсудите детское кресло или воду.",sd7:"Водитель приедет заранее и встретит вас с табличкой.",sd8:"По дороге расскажет, где вкусно поесть и откуда лучший вид.",sd9:"Оплатите водителю наличными в конце поездки и оставьте отзыв.",
+ demo_banner:"Демо-версия: цены, водители и отзывы примерные. Заявки никуда не отправляются.",
+ nav_transfer:"Трансфер",nav_tours:"Туры",nav_multi:"Многодневный трансфер",nav_faq:"FAQ",nav_contact:"Контакты",login:"Войти",
+ hero_title:"Трансферы и туры по <em>Азербайджану</em> с частными водителями",
+ hero_sub:"Водители — местные жители: подскажут, где остановиться, что попробовать и откуда лучший вид.",
+ perk1:"Бронирование без предоплаты, бесплатная отмена",perk2:"Вода для каждого пассажира",perk3:"Водитель ждёт весь день бесплатно",perk4:"Фото-остановки без ограничений",
+ tab_form:"Маршрут",tab_text:"Поиск текстом",
+ f_from:"Откуда",f_to:"Куда",f_place_ph:"Город или аэропорт",f_stop:"Остановка",add_stop:"+ Добавить остановку",f_date:"Дата",f_pax:"Пассажиры",
+ find_car:"Найти автомобиль",swap:"Поменять местами",remove:"Убрать",
+ text_ph:"Например: из аэропорта в Шеки через Шемаху завтра, нас 5 человек",text_btn:"Разобрать и найти",
+ text_note:"Распознаём города, дату (сегодня, завтра, 25.12) и число пассажиров.",
+ text_fail:"Не нашёл в тексте городов. Попробуйте так: «из Баку в Габалу послезавтра».",
+ err_route:"Укажите, откуда и куда вы едете.",err_same:"Начальная и конечная точки совпадают.",
+ no_match:"Ничего не найдено",
+ km:"км",h:"ч",min:"мин",total_km:"Расстояние",total_time:"В пути",price_from:"Цена от",
+ route_hint:"Выберите, откуда и куда едете — маршрут и цена появятся здесь.",
+ k_how:"9 шагов",how_title:"Как это работает",
+ s1:"Выберите маршрут",s2:"Добавьте остановки",s3:"Укажите дату",s4:"Сравните водителей",s5:"Бронируйте без предоплаты",s6:"Получите контакты водителя",s7:"Встреча с табличкой",s8:"Едьте и останавливайтесь",s9:"Оплата водителю и отзыв",
+ k_routes:"Направления",routes_title:"Популярные трансферы",routes_sub:"Цена за машину, а не за человека. Остановки по пути можно добавить.",all_routes:"Все направления →",
+ k_tours:"Туры",tours_title:"Готовые туры на один день",all_tours:"Все туры →",more:"Подробнее",show_more:"Показать ещё",from:"от",per_car:"за машину",
+ k_why:"Сервис",features_title:"Почему с нами удобно",
+ ft1:"Взгляд местного",fd1:"Водитель знает, где лучший шашлык в Губе и когда на Янардаге меньше людей.",
+ ft2:"Поездки на несколько дней",fd2:"Один водитель на маршрут до 10 дней: ночуете где хотите, утром едете дальше.",
+ ft3:"Фиксированная цена",fd3:"Цену видно при бронировании, пробки и ожидание её не меняют.",
+ ft4:"Проверенные водители",fd4:"Стаж от 5 лет, проверка документов и рейтинг по отзывам после каждой поездки.",
+ ft5:"Страховка пассажиров",fd5:"Каждая поездка застрахована.",
+ ft6:"Детские кресла и вода",fd6:"Бесплатно, просто отметьте в заявке.",
+ ft7:"Wi-Fi в машине",fd7:"Чтобы выложить фото с Хыналыга прямо из машины.",
+ aud_title:"Для каких поездок",
+ a_kids:"С детьми",a_heart:"Романтическая поездка",a_brief:"Деловая поездка",a_camera:"Фототур",a_friends:"Компания друзей",a_older:"Старшее поколение",a_ski:"Горнолыжный отдых",a_food:"Гастротур",a_wine:"Винные маршруты",a_history:"История и архитектура",a_night:"Ночной рейс из аэропорта",a_trek:"Треккинг в горах",
+ k_reviews:"Отзывы",rev_title:"Что говорят путешественники",rev_demo:"Примеры — замените на реальные отзывы",
+ tg_title:"Наш Telegram-канал",tg_text:"Маршруты, сезонные советы и скидки раз в неделю.",tg_btn:"Открыть Telegram",
+ cta_title:"Соберите свою поездку по Азербайджану",cta_text:"Несколько дней, один водитель, любые остановки. Посчитаем цену сразу.",cta_btn:"Спланировать путешествие",
+ tr_title:"Трансфер по Азербайджану",tr_sub:"Из аэропорта, между городами и до Тбилиси. Выберите маршрут и сравните водителей.",
+ tr_empty:"Укажите маршрут слева, и мы покажем свободных водителей и цены.",tr_popular:"Или выберите популярное направление:",
+ change_route:"Изменить маршрут",cls_all:"Все",sedan:"Седан",minivan:"Минивэн",suv:"Внедорожник",seats:"мест",sort:"Сортировка",sort_price:"Сначала дешевле",sort_rating:"Сначала с высоким рейтингом",
+ reviews_n:"отзывов",book:"Забронировать",no_prepay:"без предоплаты",offers_n:"Предложений",no_offers:"Нет машин на столько пассажиров. Напишите нам — подберём микроавтобус.",
+ fx_wifi:"Wi-Fi",fx_ac:"Кондиционер",fx_water:"Вода",fx_child:"Детское кресло",fx_4x4:"Полный привод",
+ cross_note:"Пересечение границы: возьмите загранпаспорт, время на границе учтено.",
+ tours_page_title:"Туры по Азербайджану",tours_page_sub:"Однодневные поездки на машине с водителем. Маршрут можно менять по ходу.",
+ tf_all:"Все",tf_short:"До 6 часов",tf_full:"На весь день",tf_mountains:"Горы",tf_absheron:"Баку и Абшерон",
+ t_duration:"Длительность",t_distance:"Расстояние",t_route:"Маршрут",t_incl:"В цену входит",
+ inc1:"Машина с водителем",inc2:"Топливо и парковки",inc3:"Вода",inc4:"Ожидание и фото-остановки",
+ car_class:"Класс авто",
+ md_title:"Многодневный трансфер",md_sub:"Один водитель на всю поездку до 10 дней. Соберите маршрут по дням — цена посчитается сразу.",
+ md_start:"Дата начала",md_preset:"Классика за 5 дней",md_add:"+ Добавить день",md_day:"День",md_days:"Дней",md_nights:"Проживание водителя",md_drive:"Поездки",md_total:"Итого",md_max:"Максимум 10 дней",md_book:"Забронировать поездку",
+ md_note:"Проживание и питание водителя включены в цену. Отели для вас бронируются отдельно.",
+ faq_title:"Частые вопросы",faq_sub:"Если ответа нет, напишите нам — отвечаем с 08:00 до 00:00.",
+ ct_title:"Контакты",ct_sub:"Поддержка работает каждый день с 08:00 до 00:00 по времени Баку.",
+ ct_phone:"Телефон",ct_email:"Почта",ct_addr:"Адрес",ct_addr_v:"Баку, укажите адрес офиса",ct_hours:"Часы поддержки",ct_hours_v:"Ежедневно, 08:00–00:00",
+ ct_form:"Написать нам",ct_msg:"Сообщение",ct_send:"Отправить",
+ ct_done:"Сообщение готово к отправке. В демо-версии оно никуда не уходит: подключите форму к почте или CRM.",
+ err_fill:"Заполните все поля.",
+ b_title:"Заявка на поездку",b_name:"Имя",b_contact:"Телефон, WhatsApp или e-mail",b_flight:"Номер рейса (если встречаем в аэропорту)",b_comment:"Комментарий для водителя",b_child:"Нужно детское кресло",
+ b_send:"Отправить заявку",b_route:"Маршрут",b_date:"Дата",b_pax:"Пассажиры",b_car:"Автомобиль",b_price:"Цена",b_driver:"Водитель",b_any:"Любой свободный",
+ b_done_t:"Заявка сформирована",b_done:"Номер заявки {n}. Это демо-версия: заявка не отправлена водителю. Чтобы принимать заказы, подключите сайт к серверу или CRM.",
+ close:"Закрыть",
+ lg_login:"Вход",lg_reg:"Регистрация",lg_email:"E-mail",lg_pass:"Пароль",lg_name:"Имя",lg_btn:"Войти",lg_reg_btn:"Создать аккаунт",lg_forgot:"Забыли пароль?",
+ lg_demo:"В демо-версии аккаунты не подключены.",
+ be_driver:"Стать водителем",dr_title:"Анкета водителя",dr_car:"Автомобиль и год выпуска",dr_city:"Город",dr_exp:"Стаж вождения, лет",dr_btn:"Отправить анкету",dr_note:"Требования: стаж от 5 лет, автомобиль не старше 10 лет.",
+ ft_about:"Трансферы и туры по Азербайджану с местными водителями.",ft_services:"Сервис",ft_contacts:"Контакты",ft_follow:"Мы в соцсетях",
+ terms:"Условия использования",privacy:"Политика конфиденциальности",doc_stub:"Здесь будет текст документа. Добавьте его перед запуском сайта."
+},
+en:{
+ transfer_word:"Transfer",chat_fab:"Chat with us, we're online",tours_sub:"Ready-made day routes to the best places near Baku and in the mountains. Change the plan as you go.",all_tours_btn:"All tours",features_sub:"We make the trip easy from the first click to the last kilometre.",
+ sd1:"Enter the city or airport you're starting from, where you're going and the date.",sd2:"Add places on the way: Shamakhi, Lahij, a waterfall or a winery.",sd3:"See the distance and driving time right away. Sightseeing stops are unlimited.",sd4:"Compare drivers by car, photos, languages and reviews.",sd5:"No prepayment. Cancel for free.",sd6:"Get the driver's phone and WhatsApp to arrange a child seat or water.",sd7:"Your driver arrives early and meets you with a name sign.",sd8:"On the way they'll tell you where to eat and where the best views are.",sd9:"Pay the driver in cash at the end and leave a review.",
+ demo_banner:"Demo: prices, drivers and reviews are sample data. Requests are not sent anywhere.",
+ nav_transfer:"Transfer",nav_tours:"Tours",nav_multi:"Multi-day transfer",nav_faq:"FAQ",nav_contact:"Contacts",login:"Log in",
+ hero_title:"Transfers and tours across <em>Azerbaijan</em> with private drivers",
+ hero_sub:"Our drivers are locals: they'll show you where to stop, what to taste and where the best views are.",
+ perk1:"No prepayment, free cancellation",perk2:"Free water for every passenger",perk3:"Your driver waits all day at no charge",perk4:"Unlimited photo stops",
+ tab_form:"Route",tab_text:"Search by text",
+ f_from:"From",f_to:"To",f_place_ph:"City or airport",f_stop:"Stop",add_stop:"+ Add a stop",f_date:"Date",f_pax:"Passengers",
+ find_car:"Find a car",swap:"Swap",remove:"Remove",
+ text_ph:"e.g. from the airport to Sheki via Shamakhi tomorrow, 5 people",text_btn:"Read and search",
+ text_note:"We pick out cities, the date (today, tomorrow, 25.12) and the number of passengers.",
+ text_fail:"No cities found in the text. Try: “from Baku to Gabala the day after tomorrow”.",
+ err_route:"Choose where you're going from and to.",err_same:"Start and finish are the same place.",
+ no_match:"Nothing found",
+ km:"km",h:"h",min:"min",total_km:"Distance",total_time:"Driving time",price_from:"Price from",
+ route_hint:"Choose where you're going from and to, and the route and price will appear here.",
+ k_how:"9 steps",how_title:"How it works",
+ s1:"Pick a route",s2:"Add stops",s3:"Choose a date",s4:"Compare drivers",s5:"Book with no prepayment",s6:"Get the driver's contacts",s7:"Meet your driver",s8:"Ride and stop anywhere",s9:"Pay the driver, leave a review",
+ k_routes:"Routes",routes_title:"Popular transfers",routes_sub:"Prices are per car, not per person. Add stops along the way.",all_routes:"All routes →",
+ k_tours:"Tours",tours_title:"Ready-made day tours",all_tours:"All tours →",more:"Details",show_more:"Show more",from:"from",per_car:"per car",
+ k_why:"Service",features_title:"Why travellers choose us",
+ ft1:"A local's view",fd1:"Your driver knows the best kebab in Quba and when Yanar Dag is least crowded.",
+ ft2:"Multi-day trips",fd2:"One driver for up to 10 days: stay where you like and move on in the morning.",
+ ft3:"Fixed price",fd3:"You see the price when booking; traffic and waiting don't change it.",
+ ft4:"Vetted drivers",fd4:"5+ years behind the wheel, document checks and a rating built from post-trip reviews.",
+ ft5:"Passenger insurance",fd5:"Every trip is insured.",
+ ft6:"Child seats and water",fd6:"Free, just tick it in your request.",
+ ft7:"Wi-Fi on board",fd7:"Post your Khinalug photos straight from the car.",
+ aud_title:"Trips we're made for",
+ a_kids:"With kids",a_heart:"Romantic getaway",a_brief:"Business trip",a_camera:"Photo tour",a_friends:"Group of friends",a_older:"Older travellers",a_ski:"Ski holiday",a_food:"Food tour",a_wine:"Wine routes",a_history:"History & architecture",a_night:"Late-night airport pickup",a_trek:"Mountain trekking",
+ k_reviews:"Reviews",rev_title:"What travellers say",rev_demo:"Samples — replace with real reviews",
+ tg_title:"Our Telegram channel",tg_text:"Routes, seasonal tips and deals once a week.",tg_btn:"Open Telegram",
+ cta_title:"Build your own trip around Azerbaijan",cta_text:"Several days, one driver, any stops. See the price right away.",cta_btn:"Plan a trip",
+ tr_title:"Transfers in Azerbaijan",tr_sub:"From the airport, between cities and on to Tbilisi. Pick a route and compare drivers.",
+ tr_empty:"Set your route on the left and we'll show available drivers and prices.",tr_popular:"Or pick a popular route:",
+ change_route:"Change route",cls_all:"All",sedan:"Sedan",minivan:"Minivan",suv:"SUV",seats:"seats",sort:"Sort",sort_price:"Lowest price first",sort_rating:"Highest rating first",
+ reviews_n:"reviews",book:"Book",no_prepay:"no prepayment",offers_n:"Offers",no_offers:"No cars for that many passengers. Message us and we'll find a minibus.",
+ fx_wifi:"Wi-Fi",fx_ac:"A/C",fx_water:"Water",fx_child:"Child seat",fx_4x4:"4×4",
+ cross_note:"Border crossing: bring your passport; border time is included.",
+ tours_page_title:"Tours in Azerbaijan",tours_page_sub:"Day trips by car with a driver. You can change the route as you go.",
+ tf_all:"All",tf_short:"Up to 6 hours",tf_full:"Full day",tf_mountains:"Mountains",tf_absheron:"Baku & Absheron",
+ t_duration:"Duration",t_distance:"Distance",t_route:"Route",t_incl:"Included",
+ inc1:"Car with driver",inc2:"Fuel and parking",inc3:"Water",inc4:"Waiting and photo stops",
+ car_class:"Car class",
+ md_title:"Multi-day transfer",md_sub:"One driver for the whole trip, up to 10 days. Build your route day by day and see the price instantly.",
+ md_start:"Start date",md_preset:"5-day classic",md_add:"+ Add a day",md_day:"Day",md_days:"Days",md_nights:"Driver's accommodation",md_drive:"Driving",md_total:"Total",md_max:"10 days maximum",md_book:"Book this trip",
+ md_note:"The driver's accommodation and meals are included. Your hotels are booked separately.",
+ faq_title:"FAQ",faq_sub:"Can't find an answer? Message us, we reply from 08:00 to 00:00.",
+ ct_title:"Contacts",ct_sub:"Support works every day from 08:00 to 00:00 Baku time.",
+ ct_phone:"Phone",ct_email:"Email",ct_addr:"Address",ct_addr_v:"Baku, add your office address",ct_hours:"Support hours",ct_hours_v:"Daily, 08:00–00:00",
+ ct_form:"Message us",ct_msg:"Message",ct_send:"Send",
+ ct_done:"Your message is ready. In this demo it isn't sent anywhere: connect the form to email or a CRM.",
+ err_fill:"Please fill in all fields.",
+ b_title:"Trip request",b_name:"Name",b_contact:"Phone, WhatsApp or email",b_flight:"Flight number (for airport pickups)",b_comment:"Note for the driver",b_child:"I need a child seat",
+ b_send:"Send request",b_route:"Route",b_date:"Date",b_pax:"Passengers",b_car:"Car",b_price:"Price",b_driver:"Driver",b_any:"Any available",
+ b_done_t:"Request created",b_done:"Request number {n}. This is a demo: the request was not sent to a driver. To take bookings, connect the site to a server or CRM.",
+ close:"Close",
+ lg_login:"Log in",lg_reg:"Sign up",lg_email:"Email",lg_pass:"Password",lg_name:"Name",lg_btn:"Log in",lg_reg_btn:"Create account",lg_forgot:"Forgot password?",
+ lg_demo:"Accounts are not connected in this demo.",
+ be_driver:"Become a driver",dr_title:"Driver application",dr_car:"Car and year",dr_city:"City",dr_exp:"Years of driving",dr_btn:"Send application",dr_note:"Requirements: 5+ years of driving, car no older than 10 years.",
+ ft_about:"Transfers and tours across Azerbaijan with local drivers.",ft_services:"Service",ft_contacts:"Contacts",ft_follow:"Follow us",
+ terms:"Terms of use",privacy:"Privacy policy",doc_stub:"The document text goes here. Add it before launching the site."
+},
+az:{
+ transfer_word:"Transfer",chat_fab:"Bizə yazın, onlaynıq",tours_sub:"Bakı ətrafında və dağlarda ən gözəl yerlərə hazır birgünlük marşrutlar. Planı yolda dəyişmək olar.",all_tours_btn:"Bütün turlar",features_sub:"Səfəri ilk klikdən son kilometrə qədər rahat edirik.",
+ sd1:"Haradan, haraya getdiyinizi və tarixi göstərin.",sd2:"Yolda yerlər əlavə edin: Şamaxı, Lahıc, şəlalə və ya şərab zavodu.",sd3:"Məsafəni və yolda vaxtı dərhal görün. Baxış dayanacaqları limitsizdir.",sd4:"Sürücüləri maşın, foto, dillər və rəylərə görə müqayisə edin.",sd5:"Ön ödənişsiz. Pulsuz ləğv edə bilərsiniz.",sd6:"Sürücünün telefonunu və WhatsApp-ını alın, uşaq oturacağını razılaşdırın.",sd7:"Sürücü vaxtından əvvəl gələcək və sizi adınız yazılmış lövhə ilə qarşılayacaq.",sd8:"Yolda harada dadlı yemək və ən gözəl mənzərə olduğunu deyəcək.",sd9:"Səfərin sonunda sürücüyə nağd ödəyin və rəy yazın.",
+ demo_banner:"Demo versiya: qiymətlər, sürücülər və rəylər nümunədir. Sorğular heç yerə göndərilmir.",
+ nav_transfer:"Transfer",nav_tours:"Turlar",nav_multi:"Çoxgünlük transfer",nav_faq:"Suallar",nav_contact:"Əlaqə",login:"Daxil ol",
+ hero_title:"<em>Azərbaycanda</em> fərdi sürücülərlə transfer və turlar",
+ hero_sub:"Sürücülərimiz yerli sakinlərdir: harada dayanmağı, nəyi dadmağı və ən gözəl mənzərəni göstərəcəklər.",
+ perk1:"Ön ödənişsiz rezerv, pulsuz ləğv",perk2:"Hər sərnişinə pulsuz su",perk3:"Sürücü bütün gün pulsuz gözləyir",perk4:"Limitsiz foto dayanacaqları",
+ tab_form:"Marşrut",tab_text:"Mətnlə axtarış",
+ f_from:"Haradan",f_to:"Haraya",f_place_ph:"Şəhər və ya hava limanı",f_stop:"Dayanacaq",add_stop:"+ Dayanacaq əlavə et",f_date:"Tarix",f_pax:"Sərnişin",
+ find_car:"Avtomobil tap",swap:"Yerini dəyiş",remove:"Sil",
+ text_ph:"Məsələn: hava limanından Şamaxı ilə Şəkiyə sabah, 5 nəfər",text_btn:"Oxu və tap",
+ text_note:"Şəhərləri, tarixi (bu gün, sabah, 25.12) və sərnişin sayını tanıyırıq.",
+ text_fail:"Mətndə şəhər tapılmadı. Belə yazın: «Bakıdan Qəbələyə birigün».",
+ err_route:"Haradan və haraya getdiyinizi seçin.",err_same:"Başlanğıc və son nöqtə eynidir.",
+ no_match:"Heç nə tapılmadı",
+ km:"km",h:"saat",min:"dəq",total_km:"Məsafə",total_time:"Yolda",price_from:"Qiymət",
+ route_hint:"Haradan və haraya getdiyinizi seçin, marşrut və qiymət burada görünəcək.",
+ k_how:"9 addım",how_title:"Necə işləyir",
+ s1:"Marşrutu seçin",s2:"Dayanacaqlar əlavə edin",s3:"Tarixi seçin",s4:"Sürücüləri müqayisə edin",s5:"Ön ödənişsiz rezerv edin",s6:"Sürücünün əlaqə məlumatlarını alın",s7:"Sürücü ilə görüşün",s8:"Yola çıxın, istədiyiniz yerdə dayanın",s9:"Sürücüyə ödəyin, rəy yazın",
+ k_routes:"İstiqamətlər",routes_title:"Populyar transferlər",routes_sub:"Qiymət adambaşı deyil, maşın üçündür. Yolda dayanacaq əlavə etmək olar.",all_routes:"Bütün istiqamətlər →",
+ k_tours:"Turlar",tours_title:"Hazır birgünlük turlar",all_tours:"Bütün turlar →",more:"Ətraflı",show_more:"Daha çox göstər",from:"",per_car:"maşın üçün",
+ k_why:"Xidmət",features_title:"Niyə bizi seçirlər",
+ ft1:"Yerli baxışı",fd1:"Sürücü Qubada ən dadlı kababı və Yanardağın ən sakit vaxtını bilir.",
+ ft2:"Çoxgünlük səfərlər",fd2:"10 günə qədər bir sürücü: istədiyiniz yerdə qalın, səhər yola davam edin.",
+ ft3:"Sabit qiymət",fd3:"Qiymət rezerv zamanı bəllidir, tıxac və gözləmə onu dəyişmir.",
+ ft4:"Yoxlanılmış sürücülər",fd4:"Ən azı 5 il təcrübə, sənəd yoxlaması və hər səfərdən sonra reytinq.",
+ ft5:"Sərnişin sığortası",fd5:"Hər səfər sığortalanır.",
+ ft6:"Uşaq oturacağı və su",fd6:"Pulsuzdur, sorğuda qeyd edin.",
+ ft7:"Avtomobildə Wi-Fi",fd7:"Xınalıq fotolarını elə maşından paylaşın.",
+ aud_title:"Hansı səfərlər üçün",
+ a_kids:"Uşaqlarla",a_heart:"Romantik səfər",a_brief:"İşgüzar səfər",a_camera:"Foto tur",a_friends:"Dostlarla",a_older:"Yaşlı səyahətçilər",a_ski:"Xizək istirahəti",a_food:"Qastro tur",a_wine:"Şərab marşrutları",a_history:"Tarix və memarlıq",a_night:"Gecə hava limanı transferi",a_trek:"Dağ yürüşü",
+ k_reviews:"Rəylər",rev_title:"Səyahətçilər nə deyir",rev_demo:"Nümunələr — real rəylərlə əvəz edin",
+ tg_title:"Telegram kanalımız",tg_text:"Marşrutlar, mövsüm məsləhətləri və endirimlər həftədə bir dəfə.",tg_btn:"Telegram-ı aç",
+ cta_title:"Azərbaycan üzrə öz səfərinizi qurun",cta_text:"Bir neçə gün, bir sürücü, istənilən dayanacaqlar. Qiyməti dərhal görün.",cta_btn:"Səyahəti planla",
+ tr_title:"Azərbaycanda transfer",tr_sub:"Hava limanından, şəhərlər arasında və Tbilisiyə qədər. Marşrutu seçin və sürücüləri müqayisə edin.",
+ tr_empty:"Soldakı marşrutu doldurun, boş sürücüləri və qiymətləri göstərək.",tr_popular:"Və ya populyar istiqaməti seçin:",
+ change_route:"Marşrutu dəyiş",cls_all:"Hamısı",sedan:"Sedan",minivan:"Miniven",suv:"Yolsuzluq",seats:"yer",sort:"Sıralama",sort_price:"Əvvəlcə ucuz",sort_rating:"Əvvəlcə yüksək reytinq",
+ reviews_n:"rəy",book:"Rezerv et",no_prepay:"ön ödənişsiz",offers_n:"Təkliflər",no_offers:"Bu qədər sərnişin üçün maşın yoxdur. Bizə yazın, mikroavtobus tapaq.",
+ fx_wifi:"Wi-Fi",fx_ac:"Kondisioner",fx_water:"Su",fx_child:"Uşaq oturacağı",fx_4x4:"Tam ötürücü",
+ cross_note:"Sərhəd keçidi: xarici pasportunuzu götürün, sərhəddə vaxt nəzərə alınıb.",
+ tours_page_title:"Azərbaycanda turlar",tours_page_sub:"Sürücü ilə maşında birgünlük səfərlər. Marşrutu yolda dəyişmək olar.",
+ tf_all:"Hamısı",tf_short:"6 saata qədər",tf_full:"Bütün gün",tf_mountains:"Dağlar",tf_absheron:"Bakı və Abşeron",
+ t_duration:"Müddət",t_distance:"Məsafə",t_route:"Marşrut",t_incl:"Qiymətə daxildir",
+ inc1:"Sürücü ilə maşın",inc2:"Yanacaq və parkinq",inc3:"Su",inc4:"Gözləmə və foto dayanacaqları",
+ car_class:"Avtomobil sinfi",
+ md_title:"Çoxgünlük transfer",md_sub:"Bütün səfər üçün bir sürücü, 10 günə qədər. Marşrutu günlərə bölün, qiymət dərhal hesablanır.",
+ md_start:"Başlama tarixi",md_preset:"5 günlük klassika",md_add:"+ Gün əlavə et",md_day:"Gün",md_days:"Gün sayı",md_nights:"Sürücünün yaşayışı",md_drive:"Yol",md_total:"Cəmi",md_max:"Maksimum 10 gün",md_book:"Səfəri rezerv et",
+ md_note:"Sürücünün yaşayışı və yeməyi qiymətə daxildir. Sizin otellər ayrıca rezerv olunur.",
+ faq_title:"Tez-tez verilən suallar",faq_sub:"Cavab tapmadınız? Bizə yazın, 08:00–00:00 cavab veririk.",
+ ct_title:"Əlaqə",ct_sub:"Dəstək hər gün Bakı vaxtı ilə 08:00–00:00 işləyir.",
+ ct_phone:"Telefon",ct_email:"E-poçt",ct_addr:"Ünvan",ct_addr_v:"Bakı, ofis ünvanınızı yazın",ct_hours:"Dəstək saatları",ct_hours_v:"Hər gün, 08:00–00:00",
+ ct_form:"Bizə yazın",ct_msg:"Mesaj",ct_send:"Göndər",
+ ct_done:"Mesajınız hazırdır. Demo versiyada heç yerə göndərilmir: formanı e-poçta və ya CRM-ə qoşun.",
+ err_fill:"Bütün sahələri doldurun.",
+ b_title:"Səfər sorğusu",b_name:"Ad",b_contact:"Telefon, WhatsApp və ya e-poçt",b_flight:"Reys nömrəsi (hava limanında qarşılama üçün)",b_comment:"Sürücü üçün qeyd",b_child:"Uşaq oturacağı lazımdır",
+ b_send:"Sorğunu göndər",b_route:"Marşrut",b_date:"Tarix",b_pax:"Sərnişin",b_car:"Avtomobil",b_price:"Qiymət",b_driver:"Sürücü",b_any:"İstənilən boş sürücü",
+ b_done_t:"Sorğu yaradıldı",b_done:"Sorğu nömrəsi {n}. Bu demo versiyadır: sorğu sürücüyə göndərilməyib. Sifariş qəbul etmək üçün saytı serverə və ya CRM-ə qoşun.",
+ close:"Bağla",
+ lg_login:"Giriş",lg_reg:"Qeydiyyat",lg_email:"E-poçt",lg_pass:"Şifrə",lg_name:"Ad",lg_btn:"Daxil ol",lg_reg_btn:"Hesab yarat",lg_forgot:"Şifrəni unutmusunuz?",
+ lg_demo:"Demo versiyada hesablar qoşulmayıb.",
+ be_driver:"Sürücü ol",dr_title:"Sürücü anketi",dr_car:"Avtomobil və buraxılış ili",dr_city:"Şəhər",dr_exp:"Sürücülük stajı, il",dr_btn:"Anketi göndər",dr_note:"Tələblər: ən azı 5 il staj, 10 ildən köhnə olmayan avtomobil.",
+ ft_about:"Yerli sürücülərlə Azərbaycan üzrə transfer və turlar.",ft_services:"Xidmət",ft_contacts:"Əlaqə",ft_follow:"Sosial şəbəkələr",
+ terms:"İstifadə şərtləri",privacy:"Məxfilik siyasəti",doc_stub:"Sənədin mətni burada olacaq. Saytı işə salmazdan əvvəl əlavə edin."
+}};
+
+const FAQ = {
+ru:[
+ ["Нужна ли предоплата?","Нет. Вы бронируете без предоплаты и платите водителю наличными или картой в конце поездки. Отменить бронь можно бесплатно."],
+ ["Как я найду водителя в аэропорту?","Водитель встретит вас в зоне прилёта с табличкой с вашим именем. Его телефон и WhatsApp придут после подтверждения заявки."],
+ ["Можно останавливаться по дороге?","Да. Длинные остановки добавьте при бронировании, а короткие фото-остановки делайте сколько угодно — они бесплатны."],
+ ["Что входит в цену?","Машина с водителем, топливо, парковки, вода и ожидание в течение дня. Входные билеты и еда оплачиваются отдельно."],
+ ["Можно поехать в Грузию?","Да, есть трансферы до границы у Красного моста и до Тбилиси. Возьмите загранпаспорт: переход границы обычно занимает 30–60 минут."],
+ ["Есть ли детские кресла?","Да, бесплатно. Отметьте это в заявке и укажите возраст ребёнка в комментарии."],
+ ["Как стать водителем?","Нажмите «Стать водителем» внизу страницы и заполните анкету. Нужен стаж от 5 лет и автомобиль не старше 10 лет."]
+],
+en:[
+ ["Do I need to prepay?","No. You book without prepayment and pay the driver in cash or by card at the end of the trip. Cancellation is free."],
+ ["How will I find my driver at the airport?","Your driver meets you in arrivals with a sign with your name. Their phone and WhatsApp arrive once your request is confirmed."],
+ ["Can we stop along the way?","Yes. Add longer stops when booking; short photo stops are unlimited and free."],
+ ["What's included in the price?","The car and driver, fuel, parking, water and waiting during the day. Entrance tickets and meals are paid separately."],
+ ["Can we go to Georgia?","Yes, there are transfers to the Red Bridge border and on to Tbilisi. Bring your passport; the crossing usually takes 30–60 minutes."],
+ ["Do you have child seats?","Yes, free of charge. Tick it in the request and add the child's age in the note."],
+ ["How do I become a driver?","Click “Become a driver” at the bottom of the page and fill in the form. You need 5+ years of driving and a car no older than 10 years."]
+],
+az:[
+ ["Ön ödəniş lazımdır?","Xeyr. Ön ödənişsiz rezerv edirsiniz və səfərin sonunda sürücüyə nağd və ya kartla ödəyirsiniz. Ləğv pulsuzdur."],
+ ["Hava limanında sürücünü necə tapım?","Sürücü sizi gəliş zonasında adınız yazılmış lövhə ilə qarşılayacaq. Telefonu və WhatsApp-ı sorğu təsdiqləndikdən sonra göndərilir."],
+ ["Yolda dayanmaq olar?","Bəli. Uzun dayanacaqları rezerv zamanı əlavə edin, qısa foto dayanacaqları isə limitsiz və pulsuzdur."],
+ ["Qiymətə nə daxildir?","Sürücü ilə maşın, yanacaq, parkinq, su və gün ərzində gözləmə. Giriş biletləri və yemək ayrıca ödənilir."],
+ ["Gürcüstana getmək olar?","Bəli, Qırmızı Körpü sərhədinə və Tbilisiyə qədər transferlər var. Xarici pasportunuzu götürün; keçid adətən 30–60 dəqiqə çəkir."],
+ ["Uşaq oturacağı var?","Bəli, pulsuzdur. Sorğuda qeyd edin və uşağın yaşını şərhdə yazın."],
+ ["Necə sürücü ola bilərəm?","Səhifənin aşağısında «Sürücü ol» düyməsini basın və anketi doldurun. Ən azı 5 il staj və 10 ildən köhnə olmayan avtomobil lazımdır."]
+]};
+
+/* ============ STATE ============ */
+const store = {
+  get(k,d){try{const v=localStorage.getItem("aztripgo_"+k);return v==null?d:v}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("aztripgo_"+k,v)}catch(e){}}
+};
+const todayISO = (off=0)=>{const d=new Date();d.setDate(d.getDate()+off);return d.toISOString().slice(0,10)};
+const state = {
+  lang: LANGS[store.get("lang","ru")] ? store.get("lang","ru") : "ru",
+  cur: CUR[store.get("cur","AZN")] ? store.get("cur","AZN") : "AZN",
+  from:"gyd", to:"baku", stops:[], date:todayISO(1), pax:2,
+  searched:false, cls:"all", sort:"price", tab:"form",
+  homeTours:3, tourFilter:"all", trOpen:false,
+  md:{start:todayISO(7), cls:"sedan", days:[]}
+};
+const PRESET = [["baku","lahij"],["lahij","sheki"],["sheki","gabala"],["gabala","quba"],["quba","baku"]];
+state.md.days = PRESET.map(([f,t])=>({from:f,to:t}));
+
+/* ============ HELPERS ============ */
+const mq = window.matchMedia("(max-width:600px)");
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const t = (k)=> (I18N[state.lang]&&I18N[state.lang][k]!=null) ? I18N[state.lang][k] : (I18N.ru[k]!=null?I18N.ru[k]:k);
+const esc = (s)=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P = (id)=>PLACES.find(p=>p.id===id);
+const pname = (id)=>{const p=P(id);return p?p[state.lang]:""};
+const L = (o)=>o[state.lang]||o.ru;
+
+function hav(a,b){const R=6371,r=x=>x*Math.PI/180;const dl=r(b.lat-a.lat),dn=r(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function legKm(a,b){if(a===b)return 0;return Math.round(hav(P(a),P(b))*1.32+3)}
+function routeStats(ids){
+  let km=0;const legs=[];
+  for(let i=1;i<ids.length;i++){const k=legKm(ids[i-1],ids[i]);legs.push(k);km+=k}
+  const cross = ids.some(i=>CROSS.has(i));
+  const hours = km/62 + Math.max(0,ids.length-2)*0.25 + (cross?1:0);
+  return {km,legs,hours,cross};
+}
+const r5 = x=>Math.round(x/5)*5;
+function priceAZN(km,cls,nStops=0,cross=false){
+  const r=RATES[cls];let p=Math.max(r.min,km*r.km)+nStops*5;if(cross)p*=1.15;return r5(p);
+}
+function tourPrice(tour,cls){const r=RATES[cls];return r5(Math.max(r.min*2,tour.km*r.km*0.82+tour.hours*4))}
+function money(azn){
+  const c=CUR[state.cur];let v=azn*c.rate;
+  v = v>=1000 ? Math.round(v/10)*10 : Math.round(v);
+  const s=v.toLocaleString(state.lang==="en"?"en-US":"ru-RU").replace(/ /g," ");
+  return c.pre ? c.sym+s : s+" "+c.sym;
+}
+function dur(h){let H=Math.floor(h),M=Math.round((h-H)*60/5)*5;if(M===60){H++;M=0}if(!H)return `${Math.max(M,5)} ${t("min")}`;return M? `${H} ${t("h")} ${M} ${t("min")}` : `${H} ${t("h")}`}
+function fmtDate(iso){if(!iso)return "";const d=new Date(iso+"T12:00:00");return d.toLocaleDateString(state.lang==="az"?"az-Latn-AZ":state.lang==="en"?"en-GB":"ru-RU",{day:"numeric",month:"long",weekday:"short"})}
+function routeIds(){return [state.from,...state.stops,state.to].filter(Boolean)}
+
+/* ============ ART ============ */
+let artN=0;
+function seeded(seed){let s=seed%233280||7;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+/* natural ridge profile by midpoint displacement */
+function ridgePts(r,base,amp,rough=.55,n=64){
+  const p=new Array(n+1);p[0]=base-r()*amp*.6;p[n]=base-r()*amp*.6;
+  let step=n,d=amp;
+  while(step>1){const h=step/2;for(let i=h;i<n;i+=step)p[i]=(p[i-h]+p[i+h])/2+(r()-.5)*d;d*=rough;step=h}
+  return p;
+}
+function ridgePath(p,W,H){const n=p.length-1;return "M0,"+H+" L"+p.map((y,i)=>(i*W/n).toFixed(1)+","+y.toFixed(1)).join(" L")+" L"+W+","+H+"Z"}
+function yAt(p,x,W){const n=p.length-1,f=x/W*n,i=Math.min(n-1,Math.floor(f));return p[i]+(p[i+1]-p[i])*(f-i)}
+function grad(id,c,x2="0",y2="1"){return `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${c.map((v,i)=>{const [col,off]=Array.isArray(v)?v:[v,i/(c.length-1)];return `<stop offset="${off}" stop-color="${col}"/>`}).join("")}</linearGradient>`}
+function photoFx(u,W,H){
+  return {
+    defs:`<filter id="${u}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .9 0 0 0 -.25"/></filter>
+      <radialGradient id="${u}v" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient>
+      <filter id="${u}b"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="${u}bb"><feGaussianBlur stdDeviation="9"/></filter>`,
+    over:`<rect width="${W}" height="${H}" filter="url(#${u}n)" opacity=".16"/><rect width="${W}" height="${H}" fill="url(#${u}v)"/>`
+  };
+}
+function sunGlow(u,x,y,core,glow){return `<radialGradient id="${u}s" cx="${x}" cy="${y}" r=".55"><stop offset="0" stop-color="${glow}" stop-opacity=".95"/><stop offset=".18" stop-color="${glow}" stop-opacity=".45"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>`}
+function conifer(x,y,h,c){const w=h*.32;return `<path d="M${x.toFixed(1)} ${(y-h).toFixed(1)} L${(x+w*.6).toFixed(1)} ${(y-h*.55).toFixed(1)} L${(x+w*.35).toFixed(1)} ${(y-h*.55).toFixed(1)} L${(x+w).toFixed(1)} ${(y-h*.1).toFixed(1)} L${(x+w*.15).toFixed(1)} ${(y-h*.1).toFixed(1)} L${(x+w*.15).toFixed(1)} ${y.toFixed(1)} L${(x-w*.15).toFixed(1)} ${y.toFixed(1)} L${(x-w*.15).toFixed(1)} ${(y-h*.1).toFixed(1)} L${(x-w).toFixed(1)} ${(y-h*.1).toFixed(1)} L${(x-w*.35).toFixed(1)} ${(y-h*.55).toFixed(1)} L${(x-w*.6).toFixed(1)} ${(y-h*.55).toFixed(1)}Z" fill="${c}"/>`}
+function bush(r,x,y,s,c1,c2){let o="";for(let i=0;i<4;i++){o+=`<circle cx="${(x+(r()-.5)*s*1.2).toFixed(1)}" cy="${(y-r()*s*.6).toFixed(1)}" r="${(s*(.45+r()*.35)).toFixed(1)}" fill="${i%2?c1:c2}"/>`}return o}
+
+function art(kind,seed){
+  const W=400,H=240,u="a"+(artN++),r=seeded(seed*97+13),fx=photoFx(u,W,H);
+  const K={
+    mountains:{sky:["#5E9BCF","#9EC6E3","#DDEBF0"],sun:[.74,.22,"#FFF8E8"],layers:[["#A3B9CB","#BFCFDA",1,150,120],["#6F8B98","#86A0AA",0,182,55],["#4B6B52","#38553F",0,205,45],["#2C4231","#1E3024",0,228,22]],trees:3},
+    forest:{sky:["#6EA6D2","#B4D6E8","#E9F2EC"],sun:[.3,.2,"#FFF6E0"],layers:[["#93B3BE","#A9C3C9",0,150,60],["#5F8A74","#6F9883",0,178,45]],lake:[186,"#6FA3B4","#3E7287"],layers2:[["#355F43","#2A4D36",0,214,20]],trees:2},
+    village:{sky:["#E9A97E","#F3CCA6","#FAE6D2"],sun:[.68,.42,"#FFEBC9"],layers:[["#B8A08C","#C9B4A2",0,150,55],["#7F915F","#8EA06E",0,182,40],["#5E7744","#4E6639",0,214,24]],houses:1},
+    rocks:{sky:["#8DB8D8","#C9DCE6","#F1E6D3"],sun:[.2,.2,"#FFF8EC"],layers:[["#CDB89E","#D9C8B2",0,160,40],["#B39272","#C2A385",0,190,30],["#8E6E50","#7A5D43",0,220,16]],boulders:1},
+    sea:{sky:["#78B0DA","#C0DCEB","#EFEDE2"],sun:[.78,.25,"#FFF9EC"],layers:[["#8FAF9C","#A4BFAD",0,140,50],["#5D8C67","#4F7C59",0,160,35]],sea:[168,"#4E98AE","#245E77"],beach:1},
+    fire:{sky:["#141A36","#3D2C52","#B5584A","#E9945C"],sun:null,layers:[["#3B2F45","#2D2337",0,170,30],["#2A1E2B","#1C141D",0,196,18]],fire:1},
+    city:{sky:["#4F86BC","#9CBCD6","#F2C796"],sun:[.8,.62,"#FFE2B0"],city:1}
+  }[kind];
+  let defs=fx.defs+grad(u+"sky",K.sky);
+  let body=`<rect width="${W}" height="${H}" fill="url(#${u}sky)"/>`;
+  if(K.sun){defs+=sunGlow(u,K.sun[0],K.sun[1],K.sun[2],K.sun[2]);body+=`<rect width="${W}" height="${H}" fill="url(#${u}s)"/><circle cx="${K.sun[0]*W}" cy="${K.sun[1]*H}" r="11" fill="${K.sun[2]}"/>`}
+  if(kind==="fire"){
+    for(let i=0;i<60;i++) body+=`<circle cx="${(r()*W).toFixed(1)}" cy="${(r()*110).toFixed(1)}" r="${(r()*.9+.25).toFixed(2)}" fill="#fff" opacity="${(.25+r()*.6).toFixed(2)}"/>`;
+  }
+  const drawLayers=(L)=>L.forEach(([c1,c2,snow,base,amp],i)=>{
+    const p=ridgePts(r,base,amp,snow?.58:.5);const id=u+"L"+i+base;
+    defs+=snow?grad(id,[["#F8FBFD",0],["#E6EEF2",.16],[c1,.3],[c2,1]]):grad(id,[c1,c2]);
+    body+=`<path d="${ridgePath(p,W,H)}" fill="url(#${id})"/>`;
+    K._last=p;
+  });
+  if(K.layers) drawLayers(K.layers);
+  if(K.lake){const [y,c1,c2]=K.lake;defs+=grad(u+"lk",[c1,c2])+`<clipPath id="${u}cw"><rect y="${y}" width="${W}" height="${H-y}"/></clipPath>`;
+    body+=`<rect y="${y}" width="${W}" height="${H-y}" fill="url(#${u}lk)"/>`;
+    body+=`<g clip-path="url(#${u}cw)" opacity=".35" filter="url(#${u}b)"><g transform="translate(0 ${2*y}) scale(1 -1)">${body.match(/<path d="[^"]+" fill="url\(#[^)]+\)"\/>/g).slice(-1)[0]}</g></g>`;
+    for(let i=0;i<14;i++) body+=`<rect x="${(r()*W).toFixed(0)}" y="${(y+4+r()*24).toFixed(1)}" width="${(10+r()*40).toFixed(0)}" height=".8" fill="#E8F4F6" opacity=".45"/>`;
+  }
+  if(K.layers2){const L=K.layers2;L.forEach(([c1,c2,s,base,amp],i)=>{const p=ridgePts(r,base,amp,.5);const id=u+"M"+i;defs+=grad(id,[c1,c2]);body+=`<path d="${ridgePath(p,W,H)}" fill="url(#${id})"/>`;K._last=p})}
+  if(K.sea){const [y,c1,c2]=K.sea;defs+=grad(u+"sea",[c1,c2]);body+=`<rect y="${y}" width="${W}" height="${H-y}" fill="url(#${u}sea)"/>`;
+    if(K.sun) body+=`<rect x="${K.sun[0]*W-14}" y="${y}" width="28" height="${H-y}" fill="#FFF3D6" opacity=".22" filter="url(#${u}b)"/>`;
+    for(let i=0;i<26;i++) body+=`<rect x="${(r()*W).toFixed(0)}" y="${(y+3+r()*(H-y-6)).toFixed(1)}" width="${(8+r()*36).toFixed(0)}" height=".9" fill="#E3F2F5" opacity="${(.15+r()*.3).toFixed(2)}"/>`;
+    if(K.beach) body+=`<path d="M0 ${H} L0 ${H-22} Q90 ${H-34} 170 ${H-26} T${W} ${H-18} L${W} ${H}Z" fill="#E2D2AE"/><path d="M0 ${H-22} Q90 ${H-34} 170 ${H-26} T${W} ${H-18}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>`;
+  }
+  if(K.trees&&K._last){const p=K._last,cs=["#1D3324","#22392A","#18291D"];
+    for(let i=0;i<(kind==="forest"?70:34);i++){const x=r()*W,y=yAt(p,x,W)+r()*(H-yAt(p,x,W))*.9+4,h=(kind==="forest"?14:9)+r()*14;body+=conifer(x,Math.min(H+2,y),h,cs[i%3])}
+  }
+  if(K.houses&&K._last){const p=K._last;
+    for(let i=0;i<9;i++){const x=20+i*42+r()*16,y=yAt(p,x,W)+10+r()*14,w=16+r()*10,h=10+r()*6;
+      body+=`<rect x="${x.toFixed(1)}" y="${(y-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#EBDDCB"/><rect x="${(x+w*.62).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${(w*.38).toFixed(1)}" height="${h.toFixed(1)}" fill="#D6C5B0"/>`;
+      body+=`<path d="M${(x-2).toFixed(1)} ${(y-h).toFixed(1)} L${(x+w*.5).toFixed(1)} ${(y-h-7-r()*3).toFixed(1)} L${(x+w+2).toFixed(1)} ${(y-h).toFixed(1)}Z" fill="${i%2?"#A9482F":"#B85A3C"}"/>`;
+      body+=`<rect x="${(x+4).toFixed(1)}" y="${(y-h+3).toFixed(1)}" width="3" height="4" fill="#5B4636" opacity=".7"/>`;
+      body+=bush(r,x+w+6,y+2,6,"#4C6B37","#5E7F44");
+    }
+  }
+  if(K.boulders&&K._last){defs+=`<radialGradient id="${u}bd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9C7B5B"/><stop offset="1" stop-color="#4E3A2A"/></radialGradient>`;
+    for(let i=0;i<7;i++){const x=10+i*58+r()*20,w=34+r()*30,y=H-6-r()*18;body+=`<path d="M${x} ${y} Q${x+w*.15} ${y-w*.55} ${x+w*.55} ${y-w*.5} Q${x+w} ${y-w*.35} ${x+w} ${y} Z" fill="url(#${u}bd)"/>`;body+=bush(r,x+w+4,y,3,"#6E7A4A","#5C673D")}
+  }
+  if(K.fire){
+    defs+=`<radialGradient id="${u}fg" cx=".5" cy=".75" r=".5"><stop offset="0" stop-color="#FFB45A" stop-opacity=".85"/><stop offset="1" stop-color="#FF7A3A" stop-opacity="0"/></radialGradient>`+grad(u+"fl",["#FFF2B0","#FFC24D","#F26A2E","#B8321F"]);
+    body+=`<ellipse cx="210" cy="196" rx="150" ry="55" fill="url(#${u}fg)"/>`;
+    let f="";for(let i=0;i<34;i++){const x=95+i*7+r()*4,h=10+r()*34*(1-Math.abs(i-17)/24),w=4+r()*4;f+=`<path d="M${(x-w).toFixed(1)} 197 Q${(x-w*.6).toFixed(1)} ${(197-h*.55).toFixed(1)} ${(x+(r()-.5)*3).toFixed(1)} ${(197-h).toFixed(1)} Q${(x+w*.7).toFixed(1)} ${(197-h*.45).toFixed(1)} ${(x+w).toFixed(1)} 197Z" fill="url(#${u}fl)"/>`}
+    body+=`<g filter="url(#${u}bb)" opacity=".8">${f}</g>${f}`;
+    body+=`<path d="M0 ${H} L0 200 Q120 192 210 198 T${W} 196 L${W} ${H}Z" fill="#1A1218"/>`;
+  }
+  if(K.city){
+    defs+=grad(u+"tw",["#9CC0DE","#4F78A3","#2A4A70"],"1","1")+grad(u+"wa",["#5C8FAE","#24506A"]);
+    let x=0;while(x<W){const w=12+r()*22,h=30+r()*55;body+=`<rect x="${x.toFixed(1)}" y="${(178-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#93A7BA" opacity=".85"/>`;x+=w+1}
+    const fl=(cx,h,w)=>`<path d="M${cx-w} 180 L${cx-w} ${180-h*.55} Q${cx-w} ${180-h} ${cx+w*.35} ${180-h} Q${cx+w} ${180-h*.78} ${cx+w} ${180-h*.38} L${cx+w} 180Z" fill="url(#${u}tw)"/>`;
+    const towers=fl(262,150,14)+fl(292,124,12)+fl(236,116,12);
+    body+=towers;
+    x=0;while(x<W){const w=14+r()*26,h=14+r()*36;if(x<215||x>310){body+=`<rect x="${x.toFixed(1)}" y="${(182-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#3E536B"/>`;for(let k=0;k<3;k++)body+=`<rect x="${(x+2+r()*(w-5)).toFixed(1)}" y="${(182-h+3+r()*(h-6)).toFixed(1)}" width="2" height="2.5" fill="#FFE1A6" opacity=".6"/>`}x+=w+1}
+    body+=`<rect y="182" width="${W}" height="${H-182}" fill="url(#${u}wa)"/>`;
+    body+=`<g opacity=".3" filter="url(#${u}b)"><g transform="translate(0 364) scale(1 -1)">${towers}</g></g>`;
+    body+=`<rect x="${K.sun[0]*W-16}" y="182" width="32" height="${H-182}" fill="#FFE2B0" opacity=".25" filter="url(#${u}b)"/>`;
+    for(let i=0;i<22;i++) body+=`<rect x="${(r()*W).toFixed(0)}" y="${(186+r()*50).toFixed(1)}" width="${(8+r()*30).toFixed(0)}" height=".9" fill="#E6F2F6" opacity="${(.15+r()*.3).toFixed(2)}"/>`;
+    body+=`<rect y="180" width="${W}" height="2.5" fill="#D9C8A8"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}${fx.over}</svg>`;
+}
+const CAR_SVG = {
+  sedan:'<svg viewBox="0 0 96 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 30v-6l10-3 12-10h28l14 10 14 3 6 6v4H6z"/><circle cx="24" cy="34" r="6" fill="var(--surface-2)"/><circle cx="74" cy="34" r="6" fill="var(--surface-2)"/><path d="M30 13l-6 8h22V13zM50 13v8h18l-10-8z"/></svg>',
+  minivan:'<svg viewBox="0 0 96 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 32V12q0-4 4-4h56l14 12 12 4v8z"/><circle cx="22" cy="34" r="6" fill="var(--surface-2)"/><circle cx="74" cy="34" r="6" fill="var(--surface-2)"/><path d="M10 13h14v8H10zM30 13h14v8H30zM50 13h12l8 8H50z"/></svg>',
+  suv:'<svg viewBox="0 0 96 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 32V18l8-2 8-10h40l12 10 12 2 4 6v8z"/><circle cx="24" cy="34" r="7" fill="var(--surface-2)"/><circle cx="74" cy="34" r="7" fill="var(--surface-2)"/><path d="M26 9l-6 8h22V9zM46 9v8h22l-9-8z"/></svg>'
+};
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ============ SEARCH FORM ============ */
+function searchFormHTML(px){
+  const pin=(c)=>`<span class="fi fi-${c}" aria-hidden="true"></span>`;
+  return `<form class="search" id="${px}Form" novalidate>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="form" aria-selected="${state.tab==="form"}">${t("tab_form")}</button>
+      <button type="button" role="tab" data-tab="text" aria-selected="${state.tab==="text"}">${t("tab_text")}</button>
+    </div>
+    <div data-pane="form" ${state.tab==="text"?"hidden":""} class="pane">
+      <div class="field has-swap has-fi">${pin("from")}<label for="${px}-from">${t("f_from")}</label><input class="input" id="${px}-from" data-pt="from" autocomplete="off" placeholder="${esc(t("f_place_ph"))}" value="${esc(pname(state.from))}">
+        <button type="button" class="swap" data-swap title="${esc(t("swap"))}" aria-label="${esc(t("swap"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button></div>
+      ${state.stops.map((s,i)=>`<div class="stop-row"><div class="field has-fi">${pin("stop")}<label for="${px}-stop${i}">${t("f_stop")} ${i+1}</label><input class="input" id="${px}-stop${i}" data-pt="stop" data-i="${i}" autocomplete="off" placeholder="${esc(t("f_place_ph"))}" value="${esc(pname(s))}"></div><button type="button" class="icon-btn" data-rmstop="${i}" aria-label="${esc(t("remove"))}">×</button></div>`).join("")}
+      <div class="field has-fi">${pin("to")}<label for="${px}-to">${t("f_to")}</label><input class="input" id="${px}-to" data-pt="to" autocomplete="off" placeholder="${esc(t("f_place_ph"))}" value="${esc(pname(state.to))}"></div>
+      ${state.stops.length<4?`<button type="button" class="add-stop" data-addstop>${t("add_stop")}</button>`:""}
+      <div class="row3">
+        <div class="field"><label for="${px}-date">${t("f_date")}</label><input class="input" type="date" id="${px}-date" min="${todayISO()}" value="${state.date}"></div>
+        <div class="field"><label for="${px}-pax">${t("f_pax")}</label><select class="input" id="${px}-pax">${[1,2,3,4,5,6,7].map(n=>`<option ${n==state.pax?"selected":""}>${n}</option>`).join("")}</select></div>
+        <button class="btn btn-accent btn-find" type="submit">${t("find_car")}</button>
+      </div>
+      <p class="err" data-err hidden></p>
+      <div class="ribbon-box" data-ribbon></div>
+    </div>
+    <div data-pane="text" ${state.tab==="form"?"hidden":""} class="pane">
+      <div class="field"><label for="${px}-text">${t("tab_text")}</label><textarea class="input" id="${px}-text" placeholder="${esc(t("text_ph"))}"></textarea></div>
+      <p class="form-note">${t("text_note")}</p>
+      <p class="err" data-terr hidden></p>
+      <button class="btn btn-accent" type="button" data-parse>${t("text_btn")}</button>
+    </div>
+  </form>`;
+}
+function ribbonHTML(){
+  const ids=routeIds();
+  if(!state.from||!state.to) return `<p class="ribbon-hint">${t("route_hint")}</p>`;
+  const st=routeStats(ids);
+  let li="";
+  ids.forEach((id,i)=>{li+=`<li><span class="pt"><span class="dot"></span>${esc(pname(id).replace(/ \(.*\)/,""))}</span>${i<ids.length-1?`<span class="leg num">${st.legs[i]} ${t("km")}</span>`:""}</li>`});
+  const pr=priceAZN(st.km,"sedan",state.stops.length,st.cross);
+  return `<ol class="ribbon">${li}</ol><div class="ribbon-sum num"><span>${t("total_km")}: <b>${st.km} ${t("km")}</b></span><span>${t("total_time")}: <b>~${dur(st.hours)}</b></span><span>${t("price_from")}: <b>${money(pr)}</b></span></div>${st.cross?`<p class="form-note" style="margin-top:8px">${t("cross_note")}</p>`:""}`;
+}
+function mountSearch(container,px){
+  container.innerHTML=searchFormHTML(px);
+  const form=$("form",container);
+  const ribbon=$("[data-ribbon]",form);
+  const upd=()=>{ribbon.innerHTML=ribbonHTML()};
+  upd();
+  $$("[data-tab]",form).forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;mountSearch(container,px)});
+  $$("input[data-pt]",form).forEach(inp=>{
+    const kind=inp.dataset.pt,i=+inp.dataset.i;
+    combo(inp,()=>kind==="stop"?state.stops[i]:state[kind],(id)=>{if(kind==="stop")state.stops[i]=id;else state[kind]=id;upd();syncSearches(px)});
+  });
+  $("[data-swap]",form).onclick=()=>{[state.from,state.to]=[state.to,state.from];state.stops.reverse();mountSearch(container,px);syncSearches(px)};
+  const add=$("[data-addstop]",form);
+  if(add) add.onclick=()=>{state.stops.push("");mountSearch(container,px);const n=$(`#${px}-stop${state.stops.length-1}`);n&&n.focus()};
+  $$("[data-rmstop]",form).forEach(b=>b.onclick=()=>{state.stops.splice(+b.dataset.rmstop,1);mountSearch(container,px);syncSearches(px)});
+  $(`#${px}-date`).onchange=e=>{state.date=e.target.value};
+  $(`#${px}-pax`).onchange=e=>{state.pax=+e.target.value};
+  form.onsubmit=e=>{e.preventDefault();runSearch(form)};
+  $("[data-parse]",form).onclick=()=>{
+    const ok=parseText($(`#${px}-text`).value);
+    const er=$("[data-terr]",form);
+    if(!ok){er.textContent=t("text_fail");er.hidden=false;return}
+    state.tab="form";state.stops=state.stops.filter(Boolean);
+    state.searched=true;state.trOpen=false;go("transfer");
+  };
+}
+function syncSearches(origin){
+  // keep the other form's ribbon/inputs fresh when it is not the one being edited
+  if(origin!=="h"&&$("#homeSearch").innerHTML) mountSearch($("#homeSearch"),"h");
+  if(origin!=="t"&&$("#trSearch").innerHTML) mountSearch($("#trSearch"),"t");
+}
+function runSearch(form){
+  state.stops=state.stops.filter(Boolean);
+  const er=$("[data-err]",form);
+  if(!state.from||!state.to){er.textContent=t("err_route");er.hidden=false;return}
+  if(state.from===state.to&&!state.stops.length){er.textContent=t("err_same");er.hidden=false;return}
+  er.hidden=true;state.searched=true;state.trOpen=false;
+  if(currentRoute()!=="transfer") go("transfer"); else {renderTransfer();(mq.matches?window.scrollTo({top:0,behavior:"smooth"}):$("#trResults").scrollIntoView({behavior:"smooth",block:"start"}))}
+}
+
+/* combobox */
+function combo(input,getId,setId){
+  const list=document.createElement("ul");list.className="combo-list";list.setAttribute("role","listbox");list.hidden=true;
+  input.parentNode.appendChild(list);input.setAttribute("role","combobox");input.setAttribute("aria-expanded","false");
+  let items=[],idx=-1;
+  const render=()=>{
+    const q=input.value.trim().toLowerCase(),cur=getId();
+    const query=(cur&&q===pname(cur).toLowerCase())?"":q;
+    items=PLACES.filter(p=>!query||[p.ru,p.en,p.az,...p.al].some(s=>s.toLowerCase().includes(query)));
+    list.innerHTML=items.length?items.map((p,i)=>`<li role="option" data-id="${p.id}" class="${i===idx?"on":""}">${esc(p[state.lang])}${p.id!=="baku"&&p.id!=="gyd"&&p.id!=="redbridge"&&p.id!=="tbilisi"&&cur!==p.id?`<small class="num">${legKm("baku",p.id)} ${t("km")}</small>`:""}</li>`).join(""):`<li class="empty">${t("no_match")}</li>`;
+    list.hidden=false;input.setAttribute("aria-expanded","true");
+  };
+  const pick=id=>{setId(id);input.value=pname(id);close()};
+  const close=()=>{list.hidden=true;idx=-1;input.setAttribute("aria-expanded","false")};
+  input.addEventListener("focus",()=>{input.select();render()});
+  input.addEventListener("input",()=>{idx=0;render()});
+  input.addEventListener("keydown",e=>{
+    if(list.hidden&&e.key==="ArrowDown"){render();return}
+    if(e.key==="ArrowDown"){idx=Math.min(items.length-1,idx+1);render();e.preventDefault()}
+    else if(e.key==="ArrowUp"){idx=Math.max(0,idx-1);render();e.preventDefault()}
+    else if(e.key==="Enter"&&!list.hidden&&items[idx]){e.preventDefault();pick(items[idx].id)}
+    else if(e.key==="Escape"){close()}
+  });
+  list.addEventListener("mousedown",e=>{const li=e.target.closest("li[data-id]");if(li){e.preventDefault();pick(li.dataset.id)}});
+  input.addEventListener("blur",()=>{setTimeout(()=>{
+    if(!list.hidden&&items.length===1&&input.value.trim()){pick(items[0].id);return}
+    close();const id=getId();input.value=id?pname(id):""},120)});
+}
+
+/* text search parser */
+function parseText(txt){
+  const s=" "+txt.toLowerCase()+" ";
+  const found=[];
+  PLACES.forEach(p=>{let best=-1,end=-1;p.al.forEach(a=>{const i=s.indexOf(a);if(i>=0&&(best<0||i<best)){best=i;end=i+a.length}});if(best>=0)found.push({id:p.id,i:best,end})});
+  const ap=found.find(f=>f.id==="gyd"),bk=found.find(f=>f.id==="baku");
+  if(ap&&bk&&bk.i>ap.i&&bk.i-ap.i<16) found.splice(found.indexOf(bk),1);
+  found.sort((a,b)=>a.i-b.i);
+  if(!found.length) return false;
+  // stops: places written after "через / via / through", or followed by Azerbaijani "ilə"
+  const vm=s.match(/\s(через|via|through)\s/);
+  const viaAt=vm?vm.index:-1;
+  const isStop=f=>(viaAt>=0&&f.i>viaAt)||/^\S*\s+ilə\s/.test(s.slice(f.end,f.end+14));
+  const main=found.filter(f=>!isStop(f)).map(f=>f.id);
+  const stops=found.filter(isStop).map(f=>f.id);
+  let ids;
+  if(main.length>=2) ids=[main[0],...stops,...main.slice(1,-1),main[main.length-1]];
+  else if(main.length===1) ids=found.length===1?["baku",main[0]]:(main[0]==="baku"||main[0]==="gyd"?[main[0],...stops.slice(0,-1),stops[stops.length-1]]:["baku",...stops,main[0]]);
+  else ids=found.length===1?["baku",found[0].id]:found.map(f=>f.id);
+  state.from=ids[0];state.to=ids[ids.length-1];state.stops=ids.slice(1,-1).slice(0,4);
+  if(/послезавтра|day after tomorrow|birigün|birgün/.test(s)) state.date=todayISO(2);
+  else if(/завтра|tomorrow|sabah/.test(s)) state.date=todayISO(1);
+  else if(/сегодня|today|bu gün|bugün/.test(s)) state.date=todayISO(0);
+  const dm=s.match(/(\d{1,2})[./](\d{1,2})/);
+  if(dm){const d=new Date();let y=d.getFullYear();const cand=new Date(y,+dm[2]-1,+dm[1],12);if(cand<d)cand.setFullYear(y+1);if(!isNaN(cand))state.date=cand.toISOString().slice(0,10)}
+  const pm=s.match(/(\d+)\s*(человек|чел|пассаж|взросл|people|persons|pax|passeng|adults|nəfər|nefer|adam)/)||s.match(/(?:нас|we are|biz)\s*(\d+)/);
+  if(pm){const n=+pm[1];if(n>=1&&n<=7)state.pax=n}
+  return true;
+}
+
+/* ============ RENDER: HOME ============ */
+const PERK_ICONS=[
+ '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+ '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+ '<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>'
+];
+const TILE_KIND={baku:"city",sheki:"village",gabala:"forest",quba:"mountains",shahdag:"mountains",tbilisi:"village"};
+function renderHome(){
+  $("#heroTitle").innerHTML=t("hero_title");
+  if(!$("#heroArt").innerHTML) $("#heroArt").innerHTML=heroArt();
+  $("#perks").innerHTML=[1,2,3,4].map(i=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PERK_ICONS[i-1]}</svg><span>${t("perk"+i)}</span></li>`).join("");
+  mountSearch($("#homeSearch"),"h");
+  $("#steps").innerHTML=[1,2,3,4,5,6,7,8,9].map(i=>`<li><div class="sn"><span>${i}</span></div><h3>${t("s"+i)}</h3><p>${t("sd"+i)}</p></li>`).join("");
+  $("#homeRoutes").innerHTML=POPULAR.map((r,i)=>routeTile(r,i)).join("");
+  bindRouteCards($("#homeRoutes"));
+  $("#homeTours").innerHTML=TOURS.slice(0,mq.matches?TOURS.length:4).map(tourCard).join("");
+  bindTourCards($("#homeTours"));
+  $("#features").innerHTML=[1,2,3,4,5,6,7].map(i=>`<div><h3>${t("ft"+i)}</h3><p>${t("fd"+i)}</p></div>`).join("");
+  $("#aud").innerHTML=AUD.map(k=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg><span>${t("a_"+k)}</span></div>`).join("");
+  const cols=["#0E1E3D","#0C8C82","#2E4A7D","#1BAEA1","#3B5B92","#0A6F67"];
+  $("#reviews").innerHTML=REVIEWS.map((r,i)=>`<article class="review"><div class="stars" aria-label="5/5">★★★★★</div><p>${esc(r.t)}</p><div class="who"><span class="ava" style="background:${cols[i]}">${esc(r.n[0])}</span><span><b style="color:var(--ink)">${esc(r.n)}</b><br>${esc(r.from)}</span></div></article>`).join("");
+}
+function routeTile([a,b],i){
+  const st=routeStats([a,b]);
+  const big=(i===0||i===5)?" big":"";
+  return `<button type="button" class="tile${big}" data-route-pick="${a}|${b}">
+    ${art(TILE_KIND[b]||"city",i*7+11)}
+    <span class="tile-txt"><span class="tile-name">${t("transfer_word")} ${esc(pname(a).replace(/ \(.*\)/,""))} → ${esc(pname(b).replace(/ \(.*\)/,""))}</span>
+    <span class="tile-meta num">${st.km} ${t("km")} · ~${dur(st.hours)} · <b>${t("from")} ${money(priceAZN(st.km,"sedan",0,st.cross))}</b></span></span>
+  </button>`;
+}
+function routeCard([a,b]){
+  const st=routeStats([a,b]);
+  return `<button type="button" class="route-card" data-route-pick="${a}|${b}">
+    <span class="rc-path">${esc(pname(a).replace(/ \(.*\)/,""))} ${ARROW} ${esc(pname(b).replace(/ \(.*\)/,""))}</span>
+    <span class="rc-meta num"><span>${st.km} ${t("km")} · ~${dur(st.hours)}</span><span class="price">${t("from")} ${money(priceAZN(st.km,"sedan",0,st.cross))}</span></span>
+  </button>`;
+}
+function heroArt(){
+  const W=1600,H=760,B=535,u="hero",r=seeded(4242),fx=photoFx(u,W,H);
+  let defs=fx.defs+grad(u+"sky",[["#08122A",0],["#163A63",.38],["#3F6F92",.58],["#C98B6B",.8],["#F2B07A",.9]])
+    +grad(u+"sea",[["#2A5B78",0],["#12304D",.5],["#081530",1]])
+    +grad(u+"tw",[["#FFE9A8",0],["#FFB257",.35],["#F0703A",.7],["#B93A2A",1]],"0","1")
+    +`<radialGradient id="${u}g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF9A4A" stop-opacity=".55"/><stop offset="1" stop-color="#FF9A4A" stop-opacity="0"/></radialGradient>`
+    +`<radialGradient id="${u}sun" cx=".84" cy=".7" r=".35"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".8"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>`;
+  let s=`<rect width="${W}" height="${H}" fill="url(#${u}sky)"/><rect width="${W}" height="${H}" fill="url(#${u}sun)"/>`;
+  for(let i=0;i<90;i++) s+=`<circle cx="${(r()*W).toFixed(0)}" cy="${(r()*230).toFixed(0)}" r="${(r()*1.1+.3).toFixed(1)}" fill="#fff" opacity="${(.2+r()*.6).toFixed(2)}"/>`;
+  const hp=ridgePts(r,B-20,60,.5);s+=`<path d="${ridgePath(hp,W,H)}" fill="#29496A" opacity=".55"/>`;
+  let x=0;while(x<W){const w=20+r()*40,h=40+r()*110;s+=`<rect x="${x.toFixed(0)}" y="${(B-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#3A5878" opacity=".7"/>`;x+=w+2}
+  s+=`<ellipse cx="1140" cy="${B-120}" rx="230" ry="190" fill="url(#${u}g)"/>`;
+  const fl=(cx,h,w)=>`<path d="M${cx-w} ${B} L${cx-w} ${B-h*.55} Q${cx-w} ${B-h} ${cx+w*.35} ${B-h} Q${cx+w} ${B-h*.78} ${cx+w} ${B-h*.38} L${cx+w} ${B}Z" fill="url(#${u}tw)"/>`;
+  const towers=fl(1140,330,40)+fl(1222,280,36)+fl(1064,262,34);
+  s+=`<g filter="url(#${u}bb)" opacity=".7">${towers}</g>`+towers;
+  let near="";x=0;
+  while(x<W){const w=22+r()*48,h=30+r()*95;if(x<1010||x>1270){near+=`<rect x="${x.toFixed(0)}" y="${(B-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#0C1A33"/>`;
+    for(let k=0;k<6;k++) if(r()>.35) near+=`<rect x="${(x+4+r()*(w-10)).toFixed(0)}" y="${(B-h+6+r()*(h-12)).toFixed(0)}" width="3" height="4" fill="#FFD891" opacity="${(.45+r()*.45).toFixed(2)}"/>`;}
+    x+=w+2}
+  s+=near;
+  s+=`<rect x="248" y="${B-300}" width="6" height="300" fill="#0C1A33"/><ellipse cx="251" cy="${B-245}" rx="16" ry="10" fill="#0C1A33"/><circle cx="251" cy="${B-304}" r="4" fill="#FF6B5A"/>`;
+  s+=`<path d="M690 ${B} L690 ${B-140} Q690 ${B-158} 708 ${B-158} L748 ${B-158} Q766 ${B-158} 766 ${B-140} L766 ${B}Z" fill="#11223F"/><path d="M752 ${B-140} L790 ${B-90} L790 ${B} L766 ${B}Z" fill="#11223F"/>`;
+  s+=`<rect y="${B}" width="${W}" height="${H-B}" fill="url(#${u}sea)"/>`;
+  s+=`<g opacity=".45" filter="url(#${u}b)"><g transform="translate(0 ${2*B}) scale(1 -1)">${towers}</g></g>`;
+  s+=`<rect x="1290" y="${B}" width="70" height="${H-B}" fill="#FFD9A0" opacity=".12" filter="url(#${u}bb)"/>`;
+  for(let i=0;i<70;i++) s+=`<rect x="${(r()*W).toFixed(0)}" y="${(B+6+r()*(H-B-10)).toFixed(0)}" width="${(16+r()*70).toFixed(0)}" height="1.6" fill="#B8E3EA" opacity="${(.06+r()*.18).toFixed(2)}"/>`;
+  s+=`<rect y="${B-2}" width="${W}" height="4" fill="#0A1730"/>`;
+  for(let i=0;i<64;i++) s+=`<circle cx="${(i*25+8).toFixed(0)}" cy="${B-4}" r="1.8" fill="#FFE2A8" opacity=".85"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><defs>${defs}</defs>${s}${fx.over}</svg>`;
+}
+function bindRouteCards(root){
+  $$("[data-route-pick]",root).forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.routePick.split("|");state.from=a;state.to=c;state.stops=[];state.searched=true;state.trOpen=false;state.tab="form";if(currentRoute()==="transfer"){renderTransfer();window.scrollTo({top:0,behavior:"smooth"})}else go("transfer")});
+}
+function tourCard(tour,i){
+  const [name,desc]=L(tour);
+  return `<article class="tour">
+    <div class="art">${art(tour.kind,i+3)}<span class="badge num">${dur(tour.hours)} · ${tour.km} ${t("km")}</span></div>
+    <div class="body"><h3>${esc(name)}</h3><p class="desc">${esc(desc)}</p>
+    <div class="foot"><span class="price num"><small>${t("from")}</small> ${money(tourPrice(tour,"sedan"))}</span><button class="btn btn-ghost btn-sm" type="button" data-tour="${tour.id}">${t("more")}</button></div></div>
+  </article>`;
+}
+function bindTourCards(root){$$("[data-tour]",root).forEach(b=>b.onclick=()=>openTour(b.dataset.tour))}
+
+/* ============ RENDER: TRANSFER ============ */
+function renderTransfer(){
+  mountSearch($("#trSearch"),"t");
+  $("#trSearch").classList.toggle("is-collapsed",state.searched&&!!state.from&&!!state.to&&!state.trOpen);
+  $("#trSearch").style.scrollMarginTop="70px";
+  const box=$("#trResults");
+  if(!state.searched||!state.from||!state.to){
+    box.innerHTML=`<div class="empty-state"><p>${t("tr_empty")}</p><p class="form-note">${t("tr_popular")}</p><div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${POPULAR.map(routeCard).join("")}</div></div>`;
+    bindRouteCards(box);return;
+  }
+  const ids=routeIds(),st=routeStats(ids);
+  let offers=DRIVERS.filter(d=>RATES[d.cls].seats>=state.pax&&(state.cls==="all"||d.cls===state.cls)).map(d=>({d,price:r5(priceAZN(st.km,d.cls,state.stops.length,st.cross)*d.k)}));
+  offers.sort(state.sort==="price"?(a,b)=>a.price-b.price:(a,b)=>b.d.rating-a.d.rating);
+  const chips=["all","sedan","minivan","suv"].map(c=>`<button type="button" class="chip" data-cls="${c}" aria-pressed="${state.cls===c}">${t(c==="all"?"cls_all":c)}</button>`).join("");
+  box.innerHTML=`
+    <div class="summary-bar">${ribbonHTML()}<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap"><p class="form-note">${esc(fmtDate(state.date))} · ${t("f_pax")}: ${state.pax}</p><button type="button" class="btn btn-ghost btn-sm m-only" id="trEdit">${t("change_route")}</button></div></div>
+    <div class="filters"><div class="chips">${chips}</div>
+      <label class="form-note" style="display:flex;gap:8px;align-items:center">${t("sort")}<select class="sel" id="sortSel"><option value="price" ${state.sort==="price"?"selected":""}>${t("sort_price")}</option><option value="rating" ${state.sort==="rating"?"selected":""}>${t("sort_rating")}</option></select></label></div>
+    <div class="offers">${offers.length?offers.map(({d,price},i)=>`
+      <article class="offer">
+        <div class="car-pic">${CAR_SVG[d.cls]}</div>
+        <div>
+          <h3>${esc(d.car)} <span class="form-note" style="font-weight:500">· ${d.year}</span></h3>
+          <div class="meta num"><span><b>${t(d.cls)}</b>, ${RATES[d.cls].seats} ${t("seats")}</span><span>${t("b_driver")}: <b>${esc(L(d))}</b></span><span><span style="color:var(--star)">★</span> <b>${d.rating.toFixed(2)}</b> · ${d.rev} ${t("reviews_n")}</span><span>${d.langs}</span></div>
+          <div class="feat-chips">${d.f.map(f=>`<span>${t("fx_"+f)}</span>`).join("")}</div>
+        </div>
+        <div class="pay"><div><span class="p num">${money(price)}</span><small>${t("per_car")}, ${t("no_prepay")}</small></div><button class="btn btn-accent btn-sm" type="button" data-book="${DRIVERS.indexOf(d)}" data-price="${price}">${t("book")}</button></div>
+      </article>`).join(""):`<div class="empty-state"><p>${t("no_offers")}</p></div>`}</div>`;
+  $("#trEdit").onclick=()=>{state.trOpen=true;$("#trSearch").classList.remove("is-collapsed");$("#trSearch").scrollIntoView({behavior:"smooth",block:"start"})};
+  $$("[data-cls]",box).forEach(b=>b.onclick=()=>{state.cls=b.dataset.cls;renderTransfer()});
+  $("#sortSel").onchange=e=>{state.sort=e.target.value;renderTransfer()};
+  $$("[data-book]",box).forEach(b=>b.onclick=()=>{
+    const d=DRIVERS[+b.dataset.book];
+    openBooking({route:ids.map(pname).join(" → "),date:state.date,pax:state.pax,car:`${d.car} (${t(d.cls)})`,driver:L(d),price:+b.dataset.price});
+  });
+}
+
+/* ============ RENDER: TOURS ============ */
+function renderTours(){
+  const F=["all","short","full","mountains","absheron"];
+  $("#tourFilters").innerHTML=F.map(f=>`<button type="button" class="chip" data-tf="${f}" aria-pressed="${state.tourFilter===f}">${t("tf_"+f)}</button>`).join("");
+  $$("[data-tf]").forEach(b=>b.onclick=()=>{state.tourFilter=b.dataset.tf;renderTours()});
+  const list=TOURS.filter(x=>state.tourFilter==="all"||x.tags.includes(state.tourFilter));
+  $("#toursGrid").innerHTML=list.map(x=>tourCard(x,TOURS.indexOf(x))).join("");
+  bindTourCards($("#toursGrid"));
+}
+function openTour(id){
+  const tour=TOURS.find(x=>x.id===id),i=TOURS.indexOf(tour),[name,desc]=L(tour);
+  let cls="sedan";
+  openModal(`<div class="art">${art(tour.kind,i+3)}</div><div class="modal-in">
+    <h2 style="font-size:1.5rem">${esc(name)}</h2><p style="color:var(--muted)">${esc(desc)}</p>
+    <dl class="sumtable num"><dt>${t("t_duration")}</dt><dd>~${dur(tour.hours)}</dd><dt>${t("t_distance")}</dt><dd>${tour.km} ${t("km")}</dd><dt>${t("t_route")}</dt><dd>${tour.stops.map(s=>esc(pname(s))).join(" → ")}</dd></dl>
+    <div><h3 style="margin-bottom:10px">${t("t_incl")}</h3><ul class="incl">${[1,2,3,4].map(k=>`<li>${t("inc"+k)}</li>`).join("")}</ul></div>
+    <div class="field"><label>${t("car_class")}</label><div class="class-pick">${["sedan","minivan","suv"].map(c=>`<label><input type="radio" name="tcls" value="${c}" ${c===cls?"checked":""}><b class="num">${money(tourPrice(tour,c))}</b><span>${t(c)} · ${RATES[c].seats} ${t("seats")}</span></label>`).join("")}</div></div>
+    <div class="row2"><div class="field"><label for="tDate">${t("f_date")}</label><input class="input" type="date" id="tDate" min="${todayISO()}" value="${state.date}"></div>
+    <div class="field"><label for="tPax">${t("f_pax")}</label><select class="input" id="tPax">${[1,2,3,4,5,6,7].map(n=>`<option ${n==state.pax?"selected":""}>${n}</option>`).join("")}</select></div></div>
+    <button class="btn btn-accent" type="button" id="tBook">${t("book")}</button>
+  </div>`,true);
+  $("#tBook").onclick=()=>{
+    cls=$('input[name="tcls"]:checked').value;
+    const pax=+$("#tPax").value;
+    if(RATES[cls].seats<pax) cls="minivan";
+    openBooking({route:name,date:$("#tDate").value,pax,car:t(cls),driver:t("b_any"),price:tourPrice(tour,cls)});
+  };
+}
+
+/* ============ RENDER: MULTI-DAY ============ */
+function placeOptions(sel){return PLACES.map(p=>`<option value="${p.id}" ${p.id===sel?"selected":""}>${esc(p[state.lang])}</option>`).join("")}
+function renderMD(){
+  const md=state.md;
+  $("#mdStart").value=md.start;$("#mdStart").min=todayISO();
+  $("#mdClass").innerHTML=["sedan","minivan","suv"].map(c=>`<option value="${c}" ${c===md.cls?"selected":""}>${t(c)}</option>`).join("");
+  $("#mdDays").innerHTML=md.days.map((d,i)=>{
+    const st=routeStats([d.from,d.to]);
+    const dt=new Date(md.start+"T12:00:00");dt.setDate(dt.getDate()+i);
+    return `<div class="day">
+      <div class="dn">${t("md_day")} ${i+1}<small>${esc(fmtDate(dt.toISOString().slice(0,10)))}</small></div>
+      <div class="field f1"><label for="mdf${i}">${t("f_from")}</label><select class="input" id="mdf${i}" data-mdf="${i}">${placeOptions(d.from)}</select></div>
+      <div class="field f2"><label for="mdt${i}">${t("f_to")}</label><select class="input" id="mdt${i}" data-mdt="${i}">${placeOptions(d.to)}</select></div>
+      <button type="button" class="icon-btn" data-mdrm="${i}" aria-label="${esc(t("remove"))}" ${md.days.length<2?"disabled":""}>×</button>
+      <div class="dmeta num">${st.km} ${t("km")} · ~${dur(st.hours)} · ${money(priceAZN(st.km,md.cls,0,st.cross))}</div>
+    </div>`}).join("");
+  $$("[data-mdf]").forEach(s=>s.onchange=()=>{md.days[+s.dataset.mdf].from=s.value;renderMD()});
+  $$("[data-mdt]").forEach(s=>s.onchange=()=>{const i=+s.dataset.mdt;md.days[i].to=s.value;if(md.days[i+1])md.days[i+1].from=s.value;renderMD()});
+  $$("[data-mdrm]").forEach(b=>b.onclick=()=>{md.days.splice(+b.dataset.mdrm,1);renderMD()});
+  $("#mdAdd").disabled=md.days.length>=10;
+  $("#mdAdd").textContent=md.days.length>=10?t("md_max"):t("md_add");
+  let km=0,drive=0;md.days.forEach(d=>{const st=routeStats([d.from,d.to]);km+=st.km;drive+=priceAZN(st.km,md.cls,0,st.cross)});
+  const nights=(md.days.length-1)*35,total=drive+nights;
+  $("#mdSum").innerHTML=`<h3>${t("md_total")}</h3>
+    <dl class="num"><dt>${t("md_days")}</dt><dd>${md.days.length}</dd><dt>${t("total_km")}</dt><dd>${km} ${t("km")}</dd><dt>${t("car_class")}</dt><dd>${t(md.cls)}</dd><dt>${t("md_drive")}</dt><dd>${money(drive)}</dd><dt>${t("md_nights")}</dt><dd>${money(nights)}</dd></dl>
+    <div class="total num">${money(total)}</div>
+    <p class="form-note">${t("md_note")}</p>
+    <button class="btn btn-accent" type="button" id="mdBook">${t("md_book")}</button>`;
+  $("#mdBar").innerHTML=`<div><small>${t("md_total")} · ${md.days.length} ${t("md_days").toLowerCase()} · ${km} ${t("km")}</small><b class="num">${money(total)}</b></div><button class="btn btn-accent" type="button" id="mdBarBook">${t("book")}</button>`;
+  $("#mdBarBook").onclick=()=>$("#mdBook").click();
+  $("#mdBook").onclick=()=>{
+    const ids=[md.days[0].from,...md.days.map(d=>d.to)];
+    openBooking({route:ids.map(pname).join(" → "),date:md.start,pax:state.pax,car:t(md.cls),driver:t("b_any"),price:total,days:md.days.length});
+  };
+}
+function bindMD(){
+  $("#mdStart").onchange=e=>{state.md.start=e.target.value;renderMD()};
+  $("#mdClass").onchange=e=>{state.md.cls=e.target.value;renderMD()};
+  $("#mdAdd").onclick=()=>{const last=state.md.days[state.md.days.length-1];state.md.days.push({from:last?last.to:"baku",to:"baku"});renderMD()};
+  $("#mdPreset").onclick=()=>{state.md.days=PRESET.map(([f,t])=>({from:f,to:t}));renderMD()};
+}
+
+/* ============ RENDER: FAQ / CONTACT / FOOTER ============ */
+function renderFAQ(){$("#faqList").innerHTML=L(FAQ).map(([q,a],i)=>`<details ${i===0?"open":""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+function renderContact(){
+  $("#contactList").innerHTML=`<li><small>${t("ct_phone")}</small><b class="num"><a href="tel:${CONTACT.phone.replace(/\s/g,"")}">${CONTACT.phone}</a></b></li>
+    <li><small>${t("ct_email")}</small><b><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></b></li>
+    <li><small>${t("ct_addr")}</small><b>${t("ct_addr_v")}</b></li>
+    <li><small>${t("ct_hours")}</small><b>${t("ct_hours_v")}</b></li>`;
+  $("#messengers").innerHTML=`<a class="btn btn-ghost btn-sm" href="${CONTACT.whatsapp}">WhatsApp</a><a class="btn btn-ghost btn-sm" href="${CONTACT.telegram}">Telegram</a><a class="btn btn-ghost btn-sm" href="${CONTACT.viber}">Viber</a>`;
+  $("#footContacts").innerHTML=`<li class="num">${CONTACT.phone}</li><li>${CONTACT.email}</li><li>${t("ct_hours_v")}</li><li><a href="${CONTACT.whatsapp}">WhatsApp</a> · <a href="${CONTACT.telegram}">Telegram</a> · <a href="${CONTACT.viber}">Viber</a></li>`;
+}
+
+/* ============ MODALS ============ */
+function openModal(html,wide){
+  $("#modalBody").innerHTML=html;$("#modalBox").classList.toggle("wide",!!wide);
+  $("#modal").hidden=false;document.body.style.overflow="hidden";
+  setTimeout(()=>{const f=$("#modalBody input, #modalBody button");f&&f.focus()},30);
+}
+function closeModal(){$("#modal").hidden=true;document.body.style.overflow=""}
+function openBooking(ctx){
+  openModal(`<div class="modal-in"><h2 style="font-size:1.4rem">${t("b_title")}</h2>
+    <dl class="sumtable num"><dt>${t("b_route")}</dt><dd>${esc(ctx.route)}</dd><dt>${t("b_date")}</dt><dd>${esc(fmtDate(ctx.date))}${ctx.days?` · ${ctx.days} ${t("md_days").toLowerCase()}`:""}</dd><dt>${t("b_pax")}</dt><dd>${ctx.pax}</dd><dt>${t("b_car")}</dt><dd>${esc(ctx.car)}</dd><dt>${t("b_driver")}</dt><dd>${esc(ctx.driver)}</dd><dt>${t("b_price")}</dt><dd>${money(ctx.price)} · ${t("no_prepay")}</dd></dl>
+    <form id="bForm" novalidate style="display:grid;gap:12px">
+      <div class="row2"><div class="field"><label for="bName">${t("b_name")}</label><input class="input" id="bName" required autocomplete="name"></div>
+      <div class="field"><label for="bCont">${t("b_contact")}</label><input class="input" id="bCont" required autocomplete="tel"></div></div>
+      <div class="field"><label for="bFlight">${t("b_flight")}</label><input class="input" id="bFlight"></div>
+      <div class="field"><label for="bCom">${t("b_comment")}</label><textarea class="input" id="bCom"></textarea></div>
+      <label class="checkbox"><input type="checkbox" id="bChild"> ${t("b_child")}</label>
+      <p class="err" id="bErr" hidden></p>
+      <button class="btn btn-accent" type="submit">${t("b_send")}</button>
+    </form></div>`);
+  $("#bForm").onsubmit=e=>{
+    e.preventDefault();
+    if(!$("#bName").value.trim()||!$("#bCont").value.trim()){$("#bErr").textContent=t("err_fill");$("#bErr").hidden=false;return}
+    const n="ATG-"+Math.floor(100000+Math.random()*900000);
+    $("#modalBody").innerHTML=`<div class="modal-in"><div class="done"><div class="ok">${CHECK}</div><h2 style="font-size:1.35rem">${t("b_done_t")}</h2><p style="color:var(--muted);max-width:40ch">${t("b_done").replace("{n}",`<b class="num" style="color:var(--ink)">${n}</b>`)}</p><button class="btn btn-ghost" type="button" onclick="closeModal()">${t("close")}</button></div></div>`;
+  };
+}
+function openLogin(tab="login"){
+  const login=tab==="login";
+  openModal(`<div class="modal-in">
+    <div class="search" style="padding:0;box-shadow:none"><div class="tabs"><button type="button" data-lt="login" aria-selected="${login}">${t("lg_login")}</button><button type="button" data-lt="reg" aria-selected="${!login}">${t("lg_reg")}</button></div></div>
+    <form id="lgForm" novalidate style="display:grid;gap:12px">
+      ${login?"":`<div class="field"><label for="lgN">${t("lg_name")}</label><input class="input" id="lgN" autocomplete="name"></div>`}
+      <div class="field"><label for="lgE">${t("lg_email")}</label><input class="input" id="lgE" type="email" autocomplete="email"></div>
+      <div class="field"><label for="lgP">${t("lg_pass")}</label><input class="input" id="lgP" type="password" autocomplete="${login?"current-password":"new-password"}"></div>
+      <p class="err" id="lgErr" hidden></p>
+      <button class="btn btn-accent" type="submit">${login?t("lg_btn"):t("lg_reg_btn")}</button>
+      ${login?`<button type="button" class="link" id="lgForgot" style="justify-self:start">${t("lg_forgot")}</button>`:""}
+    </form></div>`);
+  $$("[data-lt]").forEach(b=>b.onclick=()=>openLogin(b.dataset.lt));
+  const msg=()=>{$("#lgErr").textContent=t("lg_demo");$("#lgErr").hidden=false};
+  $("#lgForm").onsubmit=e=>{e.preventDefault();msg()};
+  const fg=$("#lgForgot");if(fg)fg.onclick=msg;
+}
+function openDriver(){
+  openModal(`<div class="modal-in"><h2 style="font-size:1.4rem">${t("dr_title")}</h2><p class="form-note">${t("dr_note")}</p>
+    <form id="drForm" novalidate style="display:grid;gap:12px">
+      <div class="row2"><div class="field"><label for="drN">${t("b_name")}</label><input class="input" id="drN"></div><div class="field"><label for="drC">${t("b_contact")}</label><input class="input" id="drC"></div></div>
+      <div class="row2"><div class="field"><label for="drCity">${t("dr_city")}</label><select class="input" id="drCity">${placeOptions("baku")}</select></div><div class="field"><label for="drE">${t("dr_exp")}</label><input class="input" id="drE" type="number" min="0" max="60"></div></div>
+      <div class="field"><label for="drCar">${t("dr_car")}</label><input class="input" id="drCar" placeholder="Toyota Prius, 2021"></div>
+      <p class="err" id="drErr" hidden></p>
+      <button class="btn btn-accent" type="submit">${t("dr_btn")}</button>
+    </form></div>`);
+  $("#drForm").onsubmit=e=>{e.preventDefault();$("#drErr").textContent=t("ct_done");$("#drErr").hidden=false};
+}
+function openDoc(k){openModal(`<div class="modal-in"><h2 style="font-size:1.4rem">${t(k)}</h2><p style="color:var(--muted)">${t("doc_stub")}</p></div>`)}
+
+/* ============ ROUTER ============ */
+const ROUTES=["home","transfer","tours","multi-day","faq","contact"];
+function currentRoute(){const h=location.hash.slice(1);return ROUTES.includes(h)?h:"home"}
+function go(r){if(location.hash.slice(1)===r)show();else location.hash=r}
+function show(){
+  const r=currentRoute();
+  document.body.dataset.route=r;
+  ROUTES.forEach(x=>$("#page-"+x).hidden=x!==r);
+  $$("nav.main a").forEach(a=>a.classList.toggle("on",a.dataset.route===r));
+  $("#mainNav").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");
+  if(r==="home") renderHome();
+  if(r==="transfer") renderTransfer();
+  if(r==="tours") renderTours();
+  if(r==="multi-day") renderMD();
+  if(r==="faq") renderFAQ();
+  if(r==="contact") renderContact();
+  window.scrollTo(0,0);
+}
+
+/* ============ GLOBAL ============ */
+function applyI18n(){
+  document.documentElement.lang=state.lang==="az"?"az":state.lang;
+  $$("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
+}
+function fillSelects(){
+  ["#langTop","#langFoot"].forEach(s=>{$(s).innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===state.lang?"selected":""}>${v}</option>`).join("")});
+  ["#curTop","#curFoot"].forEach(s=>{$(s).innerHTML=Object.keys(CUR).map(k=>`<option value="${k}" ${k===state.cur?"selected":""}>${k} ${CUR[k].sym}</option>`).join("")});
+}
+function rerender(){
+  fillSelects();applyI18n();renderContact();
+  const r=currentRoute();
+  if(r==="home")renderHome();else $("#homeSearch").innerHTML="";
+  if(r==="transfer")renderTransfer();else $("#trSearch").innerHTML="";
+  if(r==="tours")renderTours();
+  if(r==="multi-day")renderMD();
+  if(r==="faq")renderFAQ();
+}
+["#langTop","#langFoot"].forEach(s=>$(s).onchange=e=>{state.lang=e.target.value;store.set("lang",state.lang);rerender()});
+["#curTop","#curFoot"].forEach(s=>$(s).onchange=e=>{state.cur=e.target.value;store.set("cur",state.cur);rerender()});
+$("#burger").onclick=()=>{const o=$("#mainNav").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+$("#modalClose").onclick=closeModal;
+$("#modal").addEventListener("mousedown",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden)closeModal()});
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(!o)return;
+  const k=o.dataset.open;
+  $("#mainNav").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");
+  if(k==="login")openLogin();else if(k==="driver")openDriver();else openDoc(k);
+});
+$("#contactForm").onsubmit=e=>{
+  e.preventDefault();const er=$("#cErr");
+  if(!$("#cName").value.trim()||!$("#cMail").value.trim()||!$("#cMsg").value.trim()){er.textContent=t("err_fill");er.style.color="";er.hidden=false;return}
+  er.textContent=t("ct_done");er.style.color="var(--ok)";er.hidden=false;
+};
+$("#chatFab").href=CONTACT.whatsapp;
+$("#year").textContent=new Date().getFullYear();
+window.addEventListener("hashchange",show);
+const onMq=()=>{if(currentRoute()==="home")renderHome();if(currentRoute()==="transfer")renderTransfer()};
+mq.addEventListener?mq.addEventListener("change",onMq):mq.addListener(onMq);
+bindMD();fillSelects();applyI18n();renderContact();show();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AzTripGo — поиск трансфера</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0A7A71}a:hover{color:#0E1E3D}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6F9; font-family: Onest, system-ui, sans-serif; color: #0E1E3D; position: relative; overflow: hidden; display: flex; flex-direction: column">
+
+  <div style="background: #0E1E3D; padding: 18px 20px 92px; position: relative; overflow: hidden">
+    <svg viewBox="0 0 200 120" width="200" height="120" aria-hidden="true" style="position: absolute; right: -10px; bottom: 0; opacity: .35"><g fill="none" stroke="#22C3B5" stroke-width="2"><path d="M110 120V62q0-22 18-22h2q14 4 14 22v58"/><path d="M146 120V76q0-16 14-16q10 3 10 16v44"/><path d="M84 120V84q0-14 12-14q8 3 8 14v36"/><path d="M0 112q25-8 50 0t50 0 50 0 50 0"/></g></svg>
+    <div style="display: flex; align-items: center; justify-content: space-between; position: relative">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 2C10 2 5.5 6.5 5.5 12.3 5.5 20 16 30 16 30S26.5 20 26.5 12.3C26.5 6.5 22 2 16 2Z" fill="#22C3B5"/><path d="M10 13.5c2-1.6 4-1.6 6 0s4 1.6 6 0" stroke="#0E1E3D" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; color: #FFFFFF; letter-spacing: -0.02em">AzTrip<span style="color: #22C3B5">Go</span></span>
+      </div>
+      <div style="display: flex; gap: 6px">
+        <button type="button" style="height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #FFFFFF; font-size: 13px; font-weight: 600">AZN ₼</button>
+        <button type="button" style="height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #FFFFFF; font-size: 13px; font-weight: 600">RU</button>
+      </div>
+    </div>
+    <h1 style="margin: 22px 0 6px; font-family: Manrope, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; color: #FFFFFF; position: relative">Куда поедем?</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.82); max-width: 260px; position: relative">Трансферы по Азербайджану с местными водителями</p>
+  </div>
+
+  <div style="margin: -76px 16px 0; background: #FFFFFF; border-radius: 20px; padding: 14px; box-shadow: 0 16px 36px -18px rgba(14,30,61,.45); display: flex; flex-direction: column; gap: 10px; position: relative">
+    <div style="display: flex; flex-direction: column; border: 1px solid #DAE1EA; border-radius: 14px">
+      <label for="from" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; position: relative">
+        <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #22C3B5; box-shadow: 0 0 0 3px rgba(34,195,181,.25); flex: none"></span>
+        <span style="display: flex; flex-direction: column; gap: 1px; flex: 1">
+          <span style="font-size: 11px; font-weight: 600; color: #5A6478; text-transform: uppercase; letter-spacing: .04em">Откуда</span>
+          <input id="from" value="Аэропорт Баку (GYD)" style="border: 0; padding: 0; font: inherit; font-size: 16px; font-weight: 500; color: #0E1E3D; outline: none; background: transparent">
+        </span>
+      </label>
+      <div style="height: 1px; background: #DAE1EA; margin-left: 34px; position: relative">
+        <button type="button" aria-label="Поменять местами" style="position: absolute; right: 12px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #DAE1EA; background: #FFFFFF; color: #0A7A71; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button>
+      </div>
+      <label for="to" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+        <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #0E1E3D; flex: none"></span>
+        <span style="display: flex; flex-direction: column; gap: 1px; flex: 1">
+          <span style="font-size: 11px; font-weight: 600; color: #5A6478; text-transform: uppercase; letter-spacing: .04em">Куда</span>
+          <input id="to" value="Шеки" style="border: 0; padding: 0; font: inherit; font-size: 16px; font-weight: 500; color: #0E1E3D; outline: none; background: transparent">
+        </span>
+      </label>
+    </div>
+    <button type="button" style="height: 44px; border: 1.5px dashed #B9C6D3; border-radius: 12px; background: transparent; color: #0A7A71; font-size: 14px; font-weight: 600">+ Добавить остановку</button>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <button type="button" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 12px; border: 1px solid #DAE1EA; background: #F3F6F9; text-align: left"><span style="font-size: 11px; font-weight: 600; color: #5A6478">Дата</span><span style="font-size: 14px; font-weight: 600; color: #0E1E3D">Сб, 26 дек</span></button>
+      <button type="button" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 12px; border: 1px solid #DAE1EA; background: #F3F6F9; text-align: left"><span style="font-size: 11px; font-weight: 600; color: #5A6478">Время</span><span style="font-size: 14px; font-weight: 600; color: #0E1E3D">10:00</span></button>
+      <button type="button" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 12px; border: 1px solid #DAE1EA; background: #F3F6F9; text-align: left"><span style="font-size: 11px; font-weight: 600; color: #5A6478">Пассажиры</span><span style="font-size: 14px; font-weight: 600; color: #0E1E3D">2</span></button>
+    </div>
+    <label for="rt" style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; padding: 2px 2px"><input id="rt" type="checkbox" style="width: 20px; height: 20px; accent-color: #0A7A71; margin: 0">Туда и обратно в один день</label>
+    <a href="Results.dc.html" style="height: 52px; border-radius: 14px; background: #22C3B5; color: #0E1E3D; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Найти машину</a>
+    <div style="display: flex; justify-content: center; gap: 6px; font-size: 13px; color: #5A6478"><span>324 км</span><span aria-hidden="true">·</span><span>~5 ч 15 мин</span><span aria-hidden="true">·</span><span style="color: #0E1E3D; font-weight: 600">от 180 ₼</span></div>
+  </div>
+
+  <div style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.02em">Популярные направления</h2>
+      <a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none">Все</a>
+    </div>
+    <div style="display: flex; gap: 10px">
+      <a href="Results.dc.html" style="flex: none; width: 168px; height: 92px; border-radius: 14px; background: #1E4B62; color: #FFFFFF; text-decoration: none; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden"><svg viewBox="0 0 168 60" width="168" height="60" aria-hidden="true" style="position: absolute; left: 0; top: 0; opacity: .5"><path d="M0 60L40 18l22 22 30-34 40 54z" fill="#3C7E8F"/></svg><span style="font-weight: 700; font-size: 14px; position: relative">Баку → Габала</span><span style="font-size: 12px; position: relative; color: #9BEDE4">243 км · от 135 ₼</span></a>
+      <a href="Results.dc.html" style="flex: none; width: 168px; height: 92px; border-radius: 14px; background: #2E3F66; color: #FFFFFF; text-decoration: none; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden"><svg viewBox="0 0 168 60" width="168" height="60" aria-hidden="true" style="position: absolute; left: 0; top: 0; opacity: .5"><path d="M0 60L30 26l18 14 34-36 32 20 54 36z" fill="#53689A"/><path d="M82 4l10 8-6-1-6 4-4-3z" fill="#FFFFFF"/></svg><span style="font-weight: 700; font-size: 14px; position: relative">Баку → Шахдаг</span><span style="font-size: 12px; position: relative; color: #9BEDE4">235 км · от 130 ₼</span></a>
+      <a href="Results.dc.html" style="flex: none; width: 168px; height: 92px; border-radius: 14px; background: #0A7A71; color: #FFFFFF; text-decoration: none; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end"><span style="font-weight: 700; font-size: 14px">Аэропорт → Баку</span><span style="font-size: 12px; color: #C9F5F0">25 км · от 30 ₼</span></a>
+    </div>
+  </div>
+
+  <nav aria-label="Разделы" style="position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: #FFFFFF; border-top: 1px solid #DAE1EA; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 14px; box-sizing: border-box">
+    <a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: #0A7A71; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Поиск</a>
+    <a href="Trips.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: #5A6478; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Мои поездки</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: #5A6478; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19z"/></svg>Чат</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: #5A6478; text-decoration: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Профиль</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
