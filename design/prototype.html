@@ -419,6 +419,18 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;bac
   .chat-fab .dot-on{position:absolute;top:4px;right:4px}
   body[data-route="multi-day"] .chat-fab{bottom:86px}
 }
+.offer{grid-template-columns:168px 1fr auto}
+.car-pic.photo{height:108px;padding:0;border:0;overflow:hidden;cursor:pointer;position:relative;display:block;width:100%}
+.car-pic.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.car-pic.photo:hover img{transform:scale(1.04)}
+.ph-n{position:absolute;right:6px;bottom:6px;background:rgba(14,30,61,.78);color:#fff;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px}
+.new-badge{font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--caspian)}
+.gal img{display:block;width:100%;max-height:60vh;object-fit:cover;background:#000}
+.gal-th{display:flex;gap:8px}
+.gal-th button{flex:1;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:4/3}
+.gal-th button[aria-pressed="true"]{border-color:var(--accent)}
+.gal-th img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:600px){.offer{grid-template-columns:1fr}.car-pic.photo{display:block;height:auto;aspect-ratio:16/9}}
 /* shared bits used by the mobile layout */
 body{overflow-x:clip}
 button,a,select,input,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -823,14 +835,13 @@ const CROSS = new Set(["tbilisi"]);
 const RATES = {sedan:{km:.55,min:30,seats:4}, suv:{km:.75,min:45,seats:4}, minivan:{km:.85,min:50,seats:7}};
 
 const DRIVERS = [
- {ru:"Эльчин",en:"Elchin",az:"Elçin",car:"Toyota Prius",cls:"sedan",year:2021,rating:4.97,rev:312,langs:"AZ · RU · EN",f:["wifi","ac","water"],k:1.0,c:"#0B5563"},
- {ru:"Фарид",en:"Farid",az:"Fərid",car:"Toyota Camry",cls:"sedan",year:2022,rating:4.96,rev:403,langs:"AZ · RU · EN · TR",f:["wifi","ac","water","child"],k:1.08,c:"#7A3B5E"},
- {ru:"Рашад",en:"Rashad",az:"Rəşad",car:"Hyundai Sonata",cls:"sedan",year:2020,rating:4.93,rev:184,langs:"AZ · RU · TR",f:["ac","water"],k:.96,c:"#5A6B2E"},
- {ru:"Самир",en:"Samir",az:"Samir",car:"Mercedes-Benz Vito",cls:"minivan",year:2021,rating:4.98,rev:251,langs:"AZ · RU · EN",f:["wifi","ac","water","child"],k:1.05,c:"#8A5A1E"},
- {ru:"Анар",en:"Anar",az:"Anar",car:"Kia Carnival",cls:"minivan",year:2022,rating:4.9,rev:97,langs:"AZ · RU",f:["ac","water","child"],k:.97,c:"#2E5A8A"},
- {ru:"Турал",en:"Tural",az:"Tural",car:"Toyota Land Cruiser Prado",cls:"suv",year:2020,rating:4.95,rev:129,langs:"AZ · EN · TR",f:["wifi","ac","water","4x4"],k:1.06,c:"#B3263A"},
- {ru:"Вугар",en:"Vugar",az:"Vüqar",car:"Mitsubishi Pajero",cls:"suv",year:2019,rating:4.91,rev:76,langs:"AZ · RU",f:["ac","water","4x4"],k:.95,c:"#3E6E4A"}
+ {ru:"Рашад",en:"Rashad",az:"Rəşad",car:"Kia Sorento",cls:"suv",year:2014,seats:7,rating:null,rev:0,langs:"",f:["ac","comfort","water"],k:1.0,c:"#0C8C82",
+  photos:["img/rashad-kia-side.jpg","img/rashad-kia-front.jpg","img/rashad-kia-rear.jpg"]}
 ];
+const seatsOf=d=>d.seats||RATES[d.cls].seats;
+const CLASSES=[...new Set(DRIVERS.map(d=>d.cls))];
+const BASE_CLS=CLASSES.slice().sort((x,y)=>RATES[x].km-RATES[y].km)[0];
+const clsSeats=c=>Math.max(...DRIVERS.filter(d=>d.cls===c).map(seatsOf));
 
 const TOURS = [
  {id:"baku-old",kind:"city",hours:5,km:40,stops:["baku","baku"],tags:["short","absheron"],
@@ -901,9 +912,10 @@ const AUD = ["kids","heart","brief","camera","friends","older","ski","food","win
 /* ============ TRANSLATIONS ============ */
 const I18N = {
 ru:{
+ photos:"Фото машины",photo_short:"фото",new_driver:"Новый водитель",fx_comfort:"Комфортный салон",
  transfer_word:"Трансфер",chat_fab:"Напишите нам, мы онлайн",tours_sub:"Готовые маршруты на день: лучшие места рядом с Баку и в горах. Маршрут можно менять по ходу.",all_tours_btn:"Все туры",features_sub:"Мы делаем поездку удобной от первого клика до последнего километра.",
  sd1:"Укажите город или аэропорт, куда хотите заехать, и дату поездки.",sd2:"Добавьте места по пути: Шемаха, Лагич, водопад или винодельня.",sd3:"Сразу увидите расстояние и время в пути. Остановки на осмотр не ограничены.",sd4:"Сравните водителей по машине, фото, языкам и отзывам.",sd5:"Без предоплаты. Отменить можно бесплатно.",sd6:"Получите телефон и WhatsApp водителя, обсудите детское кресло или воду.",sd7:"Водитель приедет заранее и встретит вас с табличкой.",sd8:"По дороге расскажет, где вкусно поесть и откуда лучший вид.",sd9:"Оплатите водителю наличными в конце поездки и оставьте отзыв.",
- demo_banner:"Демо-версия: цены, водители и отзывы примерные. Заявки никуда не отправляются.",
+ demo_banner:"Демо-версия: цены ориентировочные, отзывы — примеры. Заявки никуда не отправляются.",
  nav_transfer:"Трансфер",nav_tours:"Туры",nav_multi:"Многодневный трансфер",nav_faq:"FAQ",nav_contact:"Контакты",login:"Войти",
  hero_title:"Трансферы и туры по <em>Азербайджану</em> с частными водителями",
  hero_sub:"Водители — местные жители: подскажут, где остановиться, что попробовать и откуда лучший вид.",
@@ -938,7 +950,7 @@ ru:{
  tr_title:"Трансфер по Азербайджану",tr_sub:"Из аэропорта, между городами и до Тбилиси. Выберите маршрут и сравните водителей.",
  tr_empty:"Укажите маршрут слева, и мы покажем свободных водителей и цены.",tr_popular:"Или выберите популярное направление:",
  change_route:"Изменить маршрут",cls_all:"Все",sedan:"Седан",minivan:"Минивэн",suv:"Внедорожник",seats:"мест",sort:"Сортировка",sort_price:"Сначала дешевле",sort_rating:"Сначала с высоким рейтингом",
- reviews_n:"отзывов",book:"Забронировать",no_prepay:"без предоплаты",offers_n:"Предложений",no_offers:"Нет машин на столько пассажиров. Напишите нам — подберём микроавтобус.",
+ reviews_n:"отзывов",book:"Забронировать",no_prepay:"без предоплаты",offers_n:"Предложений",no_offers:"Нет свободных машин по этим условиям. Напишите нам в WhatsApp — подберём вариант.",
  fx_wifi:"Wi-Fi",fx_ac:"Кондиционер",fx_water:"Вода",fx_child:"Детское кресло",fx_4x4:"Полный привод",
  cross_note:"Пересечение границы: возьмите загранпаспорт, время на границе учтено.",
  tours_page_title:"Туры по Азербайджану",tours_page_sub:"Однодневные поездки на машине с водителем. Маршрут можно менять по ходу.",
@@ -966,9 +978,10 @@ ru:{
  terms:"Условия использования",privacy:"Политика конфиденциальности",doc_stub:"Здесь будет текст документа. Добавьте его перед запуском сайта."
 },
 en:{
+ photos:"Car photos",photo_short:"photos",new_driver:"New driver",fx_comfort:"Comfortable cabin",
  transfer_word:"Transfer",chat_fab:"Chat with us, we're online",tours_sub:"Ready-made day routes to the best places near Baku and in the mountains. Change the plan as you go.",all_tours_btn:"All tours",features_sub:"We make the trip easy from the first click to the last kilometre.",
  sd1:"Enter the city or airport you're starting from, where you're going and the date.",sd2:"Add places on the way: Shamakhi, Lahij, a waterfall or a winery.",sd3:"See the distance and driving time right away. Sightseeing stops are unlimited.",sd4:"Compare drivers by car, photos, languages and reviews.",sd5:"No prepayment. Cancel for free.",sd6:"Get the driver's phone and WhatsApp to arrange a child seat or water.",sd7:"Your driver arrives early and meets you with a name sign.",sd8:"On the way they'll tell you where to eat and where the best views are.",sd9:"Pay the driver in cash at the end and leave a review.",
- demo_banner:"Demo: prices, drivers and reviews are sample data. Requests are not sent anywhere.",
+ demo_banner:"Demo: prices are approximate and reviews are samples. Requests are not sent anywhere.",
  nav_transfer:"Transfer",nav_tours:"Tours",nav_multi:"Multi-day transfer",nav_faq:"FAQ",nav_contact:"Contacts",login:"Log in",
  hero_title:"Transfers and tours across <em>Azerbaijan</em> with private drivers",
  hero_sub:"Our drivers are locals: they'll show you where to stop, what to taste and where the best views are.",
@@ -1003,7 +1016,7 @@ en:{
  tr_title:"Transfers in Azerbaijan",tr_sub:"From the airport, between cities and on to Tbilisi. Pick a route and compare drivers.",
  tr_empty:"Set your route on the left and we'll show available drivers and prices.",tr_popular:"Or pick a popular route:",
  change_route:"Change route",cls_all:"All",sedan:"Sedan",minivan:"Minivan",suv:"SUV",seats:"seats",sort:"Sort",sort_price:"Lowest price first",sort_rating:"Highest rating first",
- reviews_n:"reviews",book:"Book",no_prepay:"no prepayment",offers_n:"Offers",no_offers:"No cars for that many passengers. Message us and we'll find a minibus.",
+ reviews_n:"reviews",book:"Book",no_prepay:"no prepayment",offers_n:"Offers",no_offers:"No cars available for these options. Message us on WhatsApp and we'll find one.",
  fx_wifi:"Wi-Fi",fx_ac:"A/C",fx_water:"Water",fx_child:"Child seat",fx_4x4:"4×4",
  cross_note:"Border crossing: bring your passport; border time is included.",
  tours_page_title:"Tours in Azerbaijan",tours_page_sub:"Day trips by car with a driver. You can change the route as you go.",
@@ -1031,9 +1044,10 @@ en:{
  terms:"Terms of use",privacy:"Privacy policy",doc_stub:"The document text goes here. Add it before launching the site."
 },
 az:{
+ photos:"Avtomobilin fotoları",photo_short:"foto",new_driver:"Yeni sürücü",fx_comfort:"Rahat salon",
  transfer_word:"Transfer",chat_fab:"Bizə yazın, onlaynıq",tours_sub:"Bakı ətrafında və dağlarda ən gözəl yerlərə hazır birgünlük marşrutlar. Planı yolda dəyişmək olar.",all_tours_btn:"Bütün turlar",features_sub:"Səfəri ilk klikdən son kilometrə qədər rahat edirik.",
  sd1:"Haradan, haraya getdiyinizi və tarixi göstərin.",sd2:"Yolda yerlər əlavə edin: Şamaxı, Lahıc, şəlalə və ya şərab zavodu.",sd3:"Məsafəni və yolda vaxtı dərhal görün. Baxış dayanacaqları limitsizdir.",sd4:"Sürücüləri maşın, foto, dillər və rəylərə görə müqayisə edin.",sd5:"Ön ödənişsiz. Pulsuz ləğv edə bilərsiniz.",sd6:"Sürücünün telefonunu və WhatsApp-ını alın, uşaq oturacağını razılaşdırın.",sd7:"Sürücü vaxtından əvvəl gələcək və sizi adınız yazılmış lövhə ilə qarşılayacaq.",sd8:"Yolda harada dadlı yemək və ən gözəl mənzərə olduğunu deyəcək.",sd9:"Səfərin sonunda sürücüyə nağd ödəyin və rəy yazın.",
- demo_banner:"Demo versiya: qiymətlər, sürücülər və rəylər nümunədir. Sorğular heç yerə göndərilmir.",
+ demo_banner:"Demo versiya: qiymətlər təxminidir, rəylər nümunədir. Sorğular heç yerə göndərilmir.",
  nav_transfer:"Transfer",nav_tours:"Turlar",nav_multi:"Çoxgünlük transfer",nav_faq:"Suallar",nav_contact:"Əlaqə",login:"Daxil ol",
  hero_title:"<em>Azərbaycanda</em> fərdi sürücülərlə transfer və turlar",
  hero_sub:"Sürücülərimiz yerli sakinlərdir: harada dayanmağı, nəyi dadmağı və ən gözəl mənzərəni göstərəcəklər.",
@@ -1068,7 +1082,7 @@ az:{
  tr_title:"Azərbaycanda transfer",tr_sub:"Hava limanından, şəhərlər arasında və Tbilisiyə qədər. Marşrutu seçin və sürücüləri müqayisə edin.",
  tr_empty:"Soldakı marşrutu doldurun, boş sürücüləri və qiymətləri göstərək.",tr_popular:"Və ya populyar istiqaməti seçin:",
  change_route:"Marşrutu dəyiş",cls_all:"Hamısı",sedan:"Sedan",minivan:"Miniven",suv:"Yolsuzluq",seats:"yer",sort:"Sıralama",sort_price:"Əvvəlcə ucuz",sort_rating:"Əvvəlcə yüksək reytinq",
- reviews_n:"rəy",book:"Rezerv et",no_prepay:"ön ödənişsiz",offers_n:"Təkliflər",no_offers:"Bu qədər sərnişin üçün maşın yoxdur. Bizə yazın, mikroavtobus tapaq.",
+ reviews_n:"rəy",book:"Rezerv et",no_prepay:"ön ödənişsiz",offers_n:"Təkliflər",no_offers:"Bu şərtlərə uyğun boş maşın yoxdur. WhatsApp-da yazın, variant tapaq.",
  fx_wifi:"Wi-Fi",fx_ac:"Kondisioner",fx_water:"Su",fx_child:"Uşaq oturacağı",fx_4x4:"Tam ötürücü",
  cross_note:"Sərhəd keçidi: xarici pasportunuzu götürün, sərhəddə vaxt nəzərə alınıb.",
  tours_page_title:"Azərbaycanda turlar",tours_page_sub:"Sürücü ilə maşında birgünlük səfərlər. Marşrutu yolda dəyişmək olar.",
@@ -1137,7 +1151,7 @@ const state = {
   from:"gyd", to:"baku", stops:[], date:todayISO(1), pax:2,
   searched:false, cls:"all", sort:"price", tab:"form",
   homeTours:3, tourFilter:"all", trOpen:false,
-  md:{start:todayISO(7), cls:"sedan", days:[]}
+  md:{start:todayISO(7), cls:BASE_CLS, days:[]}
 };
 const PRESET = [["baku","lahij"],["lahij","sheki"],["sheki","gabala"],["gabala","quba"],["quba","baku"]];
 state.md.days = PRESET.map(([f,t])=>({from:f,to:t}));
@@ -1316,7 +1330,7 @@ function ribbonHTML(){
   const st=routeStats(ids);
   let li="";
   ids.forEach((id,i)=>{li+=`<li><span class="pt"><span class="dot"></span>${esc(pname(id).replace(/ \(.*\)/,""))}</span>${i<ids.length-1?`<span class="leg num">${st.legs[i]} ${t("km")}</span>`:""}</li>`});
-  const pr=priceAZN(st.km,"sedan",state.stops.length,st.cross);
+  const pr=priceAZN(st.km,BASE_CLS,state.stops.length,st.cross);
   return `<ol class="ribbon">${li}</ol><div class="ribbon-sum num"><span>${t("total_km")}: <b>${st.km} ${t("km")}</b></span><span>${t("total_time")}: <b>~${dur(st.hours)}</b></span><span>${t("price_from")}: <b>${money(pr)}</b></span></div>${st.cross?`<p class="form-note" style="margin-top:8px">${t("cross_note")}</p>`:""}`;
 }
 function mountSearch(container,px){
@@ -1447,14 +1461,14 @@ function routeTile([a,b],i){
   return `<button type="button" class="tile${big}" data-route-pick="${a}|${b}">
     ${art(TILE_KIND[b]||"city",i*7+11)}
     <span class="tile-txt"><span class="tile-name">${t("transfer_word")} ${esc(pname(a).replace(/ \(.*\)/,""))} → ${esc(pname(b).replace(/ \(.*\)/,""))}</span>
-    <span class="tile-meta num">${st.km} ${t("km")} · ~${dur(st.hours)} · <b>${t("from")} ${money(priceAZN(st.km,"sedan",0,st.cross))}</b></span></span>
+    <span class="tile-meta num">${st.km} ${t("km")} · ~${dur(st.hours)} · <b>${t("from")} ${money(priceAZN(st.km,BASE_CLS,0,st.cross))}</b></span></span>
   </button>`;
 }
 function routeCard([a,b]){
   const st=routeStats([a,b]);
   return `<button type="button" class="route-card" data-route-pick="${a}|${b}">
     <span class="rc-path">${esc(pname(a).replace(/ \(.*\)/,""))} ${ARROW} ${esc(pname(b).replace(/ \(.*\)/,""))}</span>
-    <span class="rc-meta num"><span>${st.km} ${t("km")} · ~${dur(st.hours)}</span><span class="price">${t("from")} ${money(priceAZN(st.km,"sedan",0,st.cross))}</span></span>
+    <span class="rc-meta num"><span>${st.km} ${t("km")} · ~${dur(st.hours)}</span><span class="price">${t("from")} ${money(priceAZN(st.km,BASE_CLS,0,st.cross))}</span></span>
   </button>`;
 }
 function heroArt(){
@@ -1495,7 +1509,7 @@ function tourCard(tour,i){
   return `<article class="tour">
     <div class="art">${art(tour.kind,i+3)}<span class="badge num">${dur(tour.hours)} · ${tour.km} ${t("km")}</span></div>
     <div class="body"><h3>${esc(name)}</h3><p class="desc">${esc(desc)}</p>
-    <div class="foot"><span class="price num"><small>${t("from")}</small> ${money(tourPrice(tour,"sedan"))}</span><button class="btn btn-ghost btn-sm" type="button" data-tour="${tour.id}">${t("more")}</button></div></div>
+    <div class="foot"><span class="price num"><small>${t("from")}</small> ${money(tourPrice(tour,BASE_CLS))}</span><button class="btn btn-ghost btn-sm" type="button" data-tour="${tour.id}">${t("more")}</button></div></div>
   </article>`;
 }
 function bindTourCards(root){$$("[data-tour]",root).forEach(b=>b.onclick=()=>openTour(b.dataset.tour))}
@@ -1511,19 +1525,19 @@ function renderTransfer(){
     bindRouteCards(box);return;
   }
   const ids=routeIds(),st=routeStats(ids);
-  let offers=DRIVERS.filter(d=>RATES[d.cls].seats>=state.pax&&(state.cls==="all"||d.cls===state.cls)).map(d=>({d,price:r5(priceAZN(st.km,d.cls,state.stops.length,st.cross)*d.k)}));
-  offers.sort(state.sort==="price"?(a,b)=>a.price-b.price:(a,b)=>b.d.rating-a.d.rating);
-  const chips=["all","sedan","minivan","suv"].map(c=>`<button type="button" class="chip" data-cls="${c}" aria-pressed="${state.cls===c}">${t(c==="all"?"cls_all":c)}</button>`).join("");
+  let offers=DRIVERS.filter(d=>seatsOf(d)>=state.pax&&(state.cls==="all"||d.cls===state.cls)).map(d=>({d,price:r5(priceAZN(st.km,d.cls,state.stops.length,st.cross)*d.k)}));
+  offers.sort(state.sort==="price"?(a,b)=>a.price-b.price:(a,b)=>(b.d.rating||0)-(a.d.rating||0));
+  const chips=(CLASSES.length>1?["all",...CLASSES]:[]).map(c=>`<button type="button" class="chip" data-cls="${c}" aria-pressed="${state.cls===c}">${t(c==="all"?"cls_all":c)}</button>`).join("");
   box.innerHTML=`
     <div class="summary-bar">${ribbonHTML()}<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap"><p class="form-note">${esc(fmtDate(state.date))} · ${t("f_pax")}: ${state.pax}</p><button type="button" class="btn btn-ghost btn-sm m-only" id="trEdit">${t("change_route")}</button></div></div>
     <div class="filters"><div class="chips">${chips}</div>
       <label class="form-note" style="display:flex;gap:8px;align-items:center">${t("sort")}<select class="sel" id="sortSel"><option value="price" ${state.sort==="price"?"selected":""}>${t("sort_price")}</option><option value="rating" ${state.sort==="rating"?"selected":""}>${t("sort_rating")}</option></select></label></div>
     <div class="offers">${offers.length?offers.map(({d,price},i)=>`
       <article class="offer">
-        <div class="car-pic">${CAR_SVG[d.cls]}</div>
+        ${d.photos?`<button type="button" class="car-pic photo" data-gal="${DRIVERS.indexOf(d)}" aria-label="${esc(t("photos"))}: ${esc(d.car)}"><img src="${d.photos[0]}" alt="${esc(d.car)} ${d.year}" loading="lazy"><span class="ph-n num">${d.photos.length} ${t("photo_short")}</span></button>`:`<div class="car-pic">${CAR_SVG[d.cls]}</div>`}
         <div>
           <h3>${esc(d.car)} <span class="form-note" style="font-weight:500">· ${d.year}</span></h3>
-          <div class="meta num"><span><b>${t(d.cls)}</b>, ${RATES[d.cls].seats} ${t("seats")}</span><span>${t("b_driver")}: <b>${esc(L(d))}</b></span><span><span style="color:var(--star)">★</span> <b>${d.rating.toFixed(2)}</b> · ${d.rev} ${t("reviews_n")}</span><span>${d.langs}</span></div>
+          <div class="meta num"><span><b>${t(d.cls)}</b>, ${seatsOf(d)} ${t("seats")}</span><span>${t("b_driver")}: <b>${esc(L(d))}</b></span>${d.rating?`<span><span style="color:var(--star)">★</span> <b>${d.rating.toFixed(2)}</b> · ${d.rev} ${t("reviews_n")}</span>`:`<span class="new-badge">${t("new_driver")}</span>`}${d.langs?`<span>${d.langs}</span>`:""}</div>
           <div class="feat-chips">${d.f.map(f=>`<span>${t("fx_"+f)}</span>`).join("")}</div>
         </div>
         <div class="pay"><div><span class="p num">${money(price)}</span><small>${t("per_car")}, ${t("no_prepay")}</small></div><button class="btn btn-accent btn-sm" type="button" data-book="${DRIVERS.indexOf(d)}" data-price="${price}">${t("book")}</button></div>
@@ -1531,9 +1545,10 @@ function renderTransfer(){
   $("#trEdit").onclick=()=>{state.trOpen=true;$("#trSearch").classList.remove("is-collapsed");$("#trSearch").scrollIntoView({behavior:"smooth",block:"start"})};
   $$("[data-cls]",box).forEach(b=>b.onclick=()=>{state.cls=b.dataset.cls;renderTransfer()});
   $("#sortSel").onchange=e=>{state.sort=e.target.value;renderTransfer()};
+  $$("[data-gal]",box).forEach(b=>b.onclick=()=>openGallery(+b.dataset.gal,0));
   $$("[data-book]",box).forEach(b=>b.onclick=()=>{
     const d=DRIVERS[+b.dataset.book];
-    openBooking({route:ids.map(pname).join(" → "),date:state.date,pax:state.pax,car:`${d.car} (${t(d.cls)})`,driver:L(d),price:+b.dataset.price});
+    openBooking({route:ids.map(pname).join(" → "),date:state.date,pax:state.pax,car:`${d.car} ${d.year} (${t(d.cls)}, ${seatsOf(d)} ${t("seats")})`,driver:L(d),price:+b.dataset.price});
   });
 }
 
@@ -1548,12 +1563,12 @@ function renderTours(){
 }
 function openTour(id){
   const tour=TOURS.find(x=>x.id===id),i=TOURS.indexOf(tour),[name,desc]=L(tour);
-  let cls="sedan";
+  let cls=BASE_CLS;
   openModal(`<div class="art">${art(tour.kind,i+3)}</div><div class="modal-in">
     <h2 style="font-size:1.5rem">${esc(name)}</h2><p style="color:var(--muted)">${esc(desc)}</p>
     <dl class="sumtable num"><dt>${t("t_duration")}</dt><dd>~${dur(tour.hours)}</dd><dt>${t("t_distance")}</dt><dd>${tour.km} ${t("km")}</dd><dt>${t("t_route")}</dt><dd>${tour.stops.map(s=>esc(pname(s))).join(" → ")}</dd></dl>
     <div><h3 style="margin-bottom:10px">${t("t_incl")}</h3><ul class="incl">${[1,2,3,4].map(k=>`<li>${t("inc"+k)}</li>`).join("")}</ul></div>
-    <div class="field"><label>${t("car_class")}</label><div class="class-pick">${["sedan","minivan","suv"].map(c=>`<label><input type="radio" name="tcls" value="${c}" ${c===cls?"checked":""}><b class="num">${money(tourPrice(tour,c))}</b><span>${t(c)} · ${RATES[c].seats} ${t("seats")}</span></label>`).join("")}</div></div>
+    <div class="field"><label>${t("car_class")}</label><div class="class-pick" style="grid-template-columns:repeat(${CLASSES.length},minmax(0,1fr))">${CLASSES.map(c=>`<label><input type="radio" name="tcls" value="${c}" ${c===cls?"checked":""}><b class="num">${money(tourPrice(tour,c))}</b><span>${t(c)} · ${clsSeats(c)} ${t("seats")}</span></label>`).join("")}</div></div>
     <div class="row2"><div class="field"><label for="tDate">${t("f_date")}</label><input class="input" type="date" id="tDate" min="${todayISO()}" value="${state.date}"></div>
     <div class="field"><label for="tPax">${t("f_pax")}</label><select class="input" id="tPax">${[1,2,3,4,5,6,7].map(n=>`<option ${n==state.pax?"selected":""}>${n}</option>`).join("")}</select></div></div>
     <button class="btn btn-accent" type="button" id="tBook">${t("book")}</button>
@@ -1561,7 +1576,7 @@ function openTour(id){
   $("#tBook").onclick=()=>{
     cls=$('input[name="tcls"]:checked').value;
     const pax=+$("#tPax").value;
-    if(RATES[cls].seats<pax) cls="minivan";
+    if(clsSeats(cls)<pax){const alt=CLASSES.find(c=>clsSeats(c)>=pax);if(alt)cls=alt}
     openBooking({route:name,date:$("#tDate").value,pax,car:t(cls),driver:t("b_any"),price:tourPrice(tour,cls)});
   };
 }
@@ -1571,7 +1586,7 @@ function placeOptions(sel){return PLACES.map(p=>`<option value="${p.id}" ${p.id=
 function renderMD(){
   const md=state.md;
   $("#mdStart").value=md.start;$("#mdStart").min=todayISO();
-  $("#mdClass").innerHTML=["sedan","minivan","suv"].map(c=>`<option value="${c}" ${c===md.cls?"selected":""}>${t(c)}</option>`).join("");
+  $("#mdClass").innerHTML=CLASSES.map(c=>`<option value="${c}" ${c===md.cls?"selected":""}>${t(c)}</option>`).join("");
   $("#mdDays").innerHTML=md.days.map((d,i)=>{
     const st=routeStats([d.from,d.to]);
     const dt=new Date(md.start+"T12:00:00");dt.setDate(dt.getDate()+i);
@@ -1626,6 +1641,15 @@ function openModal(html,wide){
   setTimeout(()=>{const f=$("#modalBody input, #modalBody button");f&&f.focus()},30);
 }
 function closeModal(){$("#modal").hidden=true;document.body.style.overflow=""}
+function openGallery(di,idx){
+  const d=DRIVERS[di],ph=d.photos;
+  openModal(`<div class="gal"><img id="galMain" src="${ph[idx]}" alt="${esc(d.car)} ${d.year}"></div><div class="modal-in" style="gap:12px">
+    <h2 style="font-size:1.3rem">${esc(d.car)} ${d.year} · ${t(d.cls)}, ${seatsOf(d)} ${t("seats")}</h2>
+    <p class="form-note" style="margin-top:-6px">${t("b_driver")}: ${esc(L(d))}</p>
+    <div class="gal-th">${ph.map((u,i)=>`<button type="button" data-gi="${i}" aria-label="${t("photos")} ${i+1}" aria-pressed="${i===idx}"><img src="${u}" alt=""></button>`).join("")}</div>
+  </div>`,true);
+  $$("[data-gi]").forEach(b=>b.onclick=()=>{$("#galMain").src=ph[+b.dataset.gi];$$("[data-gi]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+}
 function openBooking(ctx){
   openModal(`<div class="modal-in"><h2 style="font-size:1.4rem">${t("b_title")}</h2>
     <dl class="sumtable num"><dt>${t("b_route")}</dt><dd>${esc(ctx.route)}</dd><dt>${t("b_date")}</dt><dd>${esc(fmtDate(ctx.date))}${ctx.days?` · ${ctx.days} ${t("md_days").toLowerCase()}`:""}</dd><dt>${t("b_pax")}</dt><dd>${ctx.pax}</dd><dt>${t("b_car")}</dt><dd>${esc(ctx.car)}</dd><dt>${t("b_driver")}</dt><dd>${esc(ctx.driver)}</dd><dt>${t("b_price")}</dt><dd>${money(ctx.price)} · ${t("no_prepay")}</dd></dl>
